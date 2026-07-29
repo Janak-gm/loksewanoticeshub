@@ -11,7 +11,7 @@ const categories = [
   { id: 5, nameEn: 'Health', nameNe: 'स्वास्थ्य', posts: [{ id: 10, nameEn: 'Staff Nurse', nameNe: 'स्टाफ नर्स' }, { id: 11, nameEn: 'Health Inspector', nameNe: 'स्वास्थ्य निरीक्षक' }] },
 ]
 
-export function PreferenceManager({ onClose }: { onClose: () => void }) {
+export function PreferenceManager({ onClose = () => {} }: { onClose?: () => void }) {
   const { preferences, setPreferences } = useAuth()
   const [selected, setSelected] = useState<UserPreference[]>(preferences)
   const [activeCat, setActiveCat] = useState<number | null>(null)

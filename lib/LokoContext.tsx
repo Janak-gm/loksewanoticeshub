@@ -5,7 +5,7 @@ import { createContext, useContext, useEffect, useState, useCallback } from 'rea
 type Theme = 'light' | 'dark'
 type Lang = 'en' | 'ne'
 
-interface UserPreference {
+export interface UserPreference {
   categoryId: number
   categoryName: string
   postId: number
