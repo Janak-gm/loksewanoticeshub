@@ -14,7 +14,7 @@ export function MobileMenuMarketing({ isOpen, onClose }: MobileMenuMarketingProp
         position: 'fixed',
         inset: 0,
         zIndex: 200,
-        background: 'var(--bg-elevated)',
+        background: 'var(--bg-card)',
         display: 'flex',
         flexDirection: 'column',
         padding: '80px 24px 24px',

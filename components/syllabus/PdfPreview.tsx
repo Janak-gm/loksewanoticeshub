@@ -10,9 +10,9 @@ export function PdfPreview({ url, title }: PdfPreviewProps) {
     <div
       style={{
         border: '1px solid var(--border)',
-        borderRadius: 'var(--radius-lg)',
+        borderRadius: 'var(--r-lg)',
         overflow: 'hidden',
-        background: 'var(--bg-elevated)',
+        background: 'var(--bg-card)',
       }}
     >
       <div
@@ -62,7 +62,7 @@ export function PdfPreview({ url, title }: PdfPreviewProps) {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          color: 'var(--text-muted)',
+          color: 'var(--text-3)',
           fontSize: '0.875rem',
         }}
       >

@@ -38,29 +38,29 @@ const postsByCategory: Record<number, { id: number; title: string }[]> = {
 
 export function PreferenceWizard({ onComplete }: PreferenceWizardProps) {
   const [step, setStep] = useState(1)
-  const [selectedCategory, setSelectedCategory] = useState<number | null>(null)
+  const [selectedCategories, setSelectedCategories] = useState<number[]>([])
   const [selectedPosts, setSelectedPosts] = useState<number[]>([])
 
   return (
     <div className="auth-card" style={{ maxWidth: 520 }}>
       {step === 1 && (
         <>
-          <h2>Choose Your Category</h2>
-          <p className="sub">Select the government category you're interested in</p>
+          <h2>Choose Your Categories</h2>
+          <p className="sub">Select one or more government categories you're interested in</p>
           <CategorySelector
             categories={categories}
-            selected={selectedCategory}
-            onSelect={(id) => {
-              setSelectedCategory(id)
+            selected={selectedCategories}
+            onSelect={(ids) => {
+              setSelectedCategories(ids)
               setSelectedPosts([])
             }}
           />
           <div style={{ marginTop: 24, display: 'flex', justifyContent: 'flex-end' }}>
             <button
               className="btn btn-primary"
-              disabled={!selectedCategory}
+              disabled={selectedCategories.length === 0}
               onClick={() => setStep(2)}
-              style={{ opacity: selectedCategory ? 1 : 0.4, cursor: selectedCategory ? 'pointer' : 'not-allowed' }}
+              style={{ opacity: selectedCategories.length > 0 ? 1 : 0.4, cursor: selectedCategories.length > 0 ? 'pointer' : 'not-allowed' }}
             >
               Next
             </button>
@@ -68,15 +68,22 @@ export function PreferenceWizard({ onComplete }: PreferenceWizardProps) {
         </>
       )}
 
-      {step === 2 && selectedCategory && (
+      {step === 2 && selectedCategories.length > 0 && (
         <>
           <h2>Select Posts</h2>
           <p className="sub">Choose specific posts you want to follow</p>
-          <PostSelector
-            posts={postsByCategory[selectedCategory] || []}
-            selected={selectedPosts}
-            onSelect={(ids) => setSelectedPosts(ids)}
-          />
+          {selectedCategories.map(catId => (
+            <div key={catId} style={{ marginBottom: 16 }}>
+              <h4 style={{ fontSize: '0.875rem', fontWeight: 600, marginBottom: 8, color: 'var(--text-2)' }}>
+                {categories.find(c => c.id === catId)?.name}
+              </h4>
+              <PostSelector
+                posts={postsByCategory[catId] || []}
+                selected={selectedPosts}
+                onSelect={(ids) => setSelectedPosts(ids)}
+              />
+            </div>
+          ))}
           <div style={{ marginTop: 24, display: 'flex', justifyContent: 'space-between' }}>
             <button className="btn btn-ghost" onClick={() => setStep(1)}>
               Back
@@ -93,11 +100,11 @@ export function PreferenceWizard({ onComplete }: PreferenceWizardProps) {
         </>
       )}
 
-      {step === 3 && selectedCategory && (
+      {step === 3 && selectedCategories.length > 0 && (
         <>
           <h2>All Set!</h2>
           <PreferenceConfirmation
-            category={categories.find((c) => c.id === selectedCategory)?.name || ''}
+            category={selectedCategories.map(id => categories.find(c => c.id === id)?.name || '').join(', ')}
             posts={selectedPosts.map((id) => {
               const allPosts = Object.values(postsByCategory).flat()
               return allPosts.find((p) => p.id === id)?.title || ''

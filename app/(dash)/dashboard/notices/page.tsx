@@ -18,6 +18,12 @@ export default function DashNoticesPage() {
   const filtered = sampleNotices.filter(n => prefNames.includes(n.post))
 
   const typeStyles: Record<string, string> = { Vacancy: 'v', Result: 'r', 'Admit Card': 'a', Syllabus: 's' }
+  const typeLabels: Record<string, { en: string; ne: string }> = {
+    Vacancy: { en: 'Vacancy', ne: 'पदपूर्ति' },
+    Result: { en: 'Result', ne: 'नतिजा' },
+    'Admit Card': { en: 'Admit Card', ne: 'प्रवेश पत्र' },
+    Syllabus: { en: 'Syllabus', ne: 'पाठ्यक्रम' },
+  }
 
   return (
     <div>
@@ -44,7 +50,10 @@ export default function DashNoticesPage() {
               <div className="notice-num">
                 <div className="body">
                   <div className="row1">
-                    <span className={`type ${typeStyles[n.type] || 'v'}`}>{n.type}</span>
+                    <span className={`type ${typeStyles[n.type] || 'v'}`}>
+                      <span className="lang-en">{typeLabels[n.type]?.en || n.type}</span>
+                      <span className="lang-ne">{typeLabels[n.type]?.ne || n.type}</span>
+                    </span>
                     <span className="sep" />
                     <span className="org">{n.org}</span>
                   </div>

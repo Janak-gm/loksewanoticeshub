@@ -1,3 +1,6 @@
+'use client'
+
+import { Bilingual } from '@/components/ui/Bilingual'
 import { NoticeCard } from '@/components/notices/NoticeCard'
 import { LoadingSkeleton } from '@/components/ui/LoadingSkeleton'
 import type { Notice } from '@/types'
@@ -48,16 +51,16 @@ export function DashboardFeed({ userId }: DashboardFeedProps) {
           color: 'var(--text)',
         }}
       >
-        Your Feed
+        <Bilingual en="Your Feed" ne="तपाईंको फिड" />
       </h2>
       <p
         style={{
           fontSize: '0.875rem',
-          color: 'var(--text-muted)',
+          color: 'var(--text-3)',
           marginBottom: 24,
         }}
       >
-        Notices matching your selected posts
+        <Bilingual en="Notices matching your selected posts" ne="तपाईंले चयन गरेको पदसँग मेल खाने सूचनाहरू" />
       </p>
       <div className="grid-2">
         {sampleNotices.map((n, i) => (

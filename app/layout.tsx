@@ -1,11 +1,23 @@
-'use client'
-
-import { LokoProvider, AuthProvider } from '@/lib/LokoContext'
+import type { Metadata } from 'next'
+import ClientProviders from '@/components/layout/ClientProviders'
 import './globals.css'
+
+export const metadata: Metadata = {
+  title: {
+    default: 'Loksewa Notice Hub',
+    template: '%s | Loksewa Notice Hub',
+  },
+  description: 'Track Loksewa (Public Service Commission) notices, exam results, admit cards, and syllabus from 30+ Nepali government websites in one place.',
+  openGraph: {
+    title: 'Loksewa Notice Hub',
+    description: 'Track Loksewa (Public Service Commission) notices, exam results, admit cards, and syllabus from 30+ Nepali government websites in one place.',
+    type: 'website',
+  },
+}
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="light" data-lang="en" suppressHydrationWarning>
+    <html lang="ne" data-theme="light" data-lang="ne" suppressHydrationWarning>
       <head>
         <meta name="color-scheme" content="light dark" />
         <script dangerouslySetInnerHTML={{ __html: `
@@ -14,15 +26,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               var t = localStorage.getItem('loko-theme');
               if (t) document.documentElement.setAttribute('data-theme', t);
               var l = localStorage.getItem('loko-lang');
-              if (l) document.documentElement.setAttribute('data-lang', l);
+              if (l) { document.documentElement.setAttribute('data-lang', l); document.documentElement.lang = l; }
             } catch(e) {}
           })();
         `}} />
       </head>
       <body>
-        <AuthProvider>
-          <LokoProvider>{children}</LokoProvider>
-        </AuthProvider>
+        <ClientProviders>{children}</ClientProviders>
       </body>
     </html>
   )

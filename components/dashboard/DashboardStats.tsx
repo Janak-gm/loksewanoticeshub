@@ -42,7 +42,7 @@ export function DashboardStats({ stats }: DashboardStatsProps) {
           <div
             style={{
               fontSize: '0.75rem',
-              color: 'var(--text-muted)',
+              color: 'var(--text-3)',
               fontWeight: 500,
             }}
           >

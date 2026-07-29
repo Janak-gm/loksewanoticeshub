@@ -15,7 +15,14 @@ const allSyllabuses = [
   { id: 10, title: 'Health Inspector — 2081', post: 'Health Inspector', cat: 'Health', version: 1 },
 ]
 
-const categories = ['All', 'Civil Service', 'Banking', 'Police', 'Education', 'Health']
+const categories: { key: string; en: string; ne: string }[] = [
+  { key: 'All', en: 'All', ne: 'सबै' },
+  { key: 'Civil Service', en: 'Civil Service', ne: 'निजामती सेवा' },
+  { key: 'Banking', en: 'Banking', ne: 'बैंकिङ' },
+  { key: 'Police', en: 'Police', ne: 'प्रहरी' },
+  { key: 'Education', en: 'Education', ne: 'शिक्षा' },
+  { key: 'Health', en: 'Health', ne: 'स्वास्थ्य' },
+]
 
 export default function DashAllSyllabusPage() {
   const [activeCat, setActiveCat] = useState('All')
@@ -35,8 +42,9 @@ export default function DashAllSyllabusPage() {
 
       <div className="pills" style={{ marginBottom: 16 }}>
         {categories.map(cat => (
-          <button key={cat} className={`pill${activeCat === cat ? ' active' : ''}`} onClick={() => setActiveCat(cat)}>
-            {cat}
+          <button key={cat.key} className={`pill${activeCat === cat.key ? ' active' : ''}`} onClick={() => setActiveCat(cat.key)}>
+            <span className="lang-en">{cat.en}</span>
+            <span className="lang-ne">{cat.ne}</span>
           </button>
         ))}
       </div>

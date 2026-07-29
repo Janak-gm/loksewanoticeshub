@@ -43,7 +43,7 @@ export function BookmarkList({ bookmarks }: BookmarkListProps) {
       <p
         style={{
           fontSize: '0.875rem',
-          color: 'var(--text-muted)',
+          color: 'var(--text-3)',
           marginBottom: 24,
         }}
       >

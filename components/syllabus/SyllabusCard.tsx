@@ -29,7 +29,7 @@ export function SyllabusCard({ syllabus }: SyllabusCardProps) {
           display: 'flex',
           gap: 12,
           fontSize: '0.8125rem',
-          color: 'var(--text-muted)',
+          color: 'var(--text-3)',
           flexWrap: 'wrap',
         }}
       >

@@ -57,7 +57,7 @@ export function NoticeDetail({ notice, summary }: NoticeDetailProps) {
           flexWrap: 'wrap',
           gap: 16,
           fontSize: '0.8125rem',
-          color: 'var(--text-muted)',
+          color: 'var(--text-3)',
           marginBottom: 16,
         }}
       >
@@ -118,6 +118,11 @@ export function NoticeDetail({ notice, summary }: NoticeDetailProps) {
           </div>
         </div>
       )}
+
+      <div style={{ marginTop: 20, padding: '12px 14px', background: 'var(--bg-muted)', borderRadius: 'var(--r-md)', fontSize: '0.75rem', color: 'var(--text-3)', lineHeight: 1.5, border: '1px solid var(--border)' }}>
+        <span className="lang-en">Always verify with the official source before applying. This is a summary for reference only.</span>
+        <span className="lang-ne">आवेदन गर्नु अघि आधिकारिक स्रोतबाट सधैं पुष्टि गर्नुहोस्। यो सन्दर्भको लागि मात्र सारांश हो।</span>
+      </div>
     </div>
   )
 }

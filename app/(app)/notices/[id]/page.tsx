@@ -1,7 +1,23 @@
+import type { Metadata } from 'next'
 import { NoticeDetail } from '@/components/notices/NoticeDetail'
 import { NoticeSourceLink } from '@/components/notices/NoticeSourceLink'
 import { RelatedNotices } from '@/components/notices/RelatedNotices'
 import type { Notice, Summary } from '@/types'
+
+export async function generateMetadata(
+  { params }: { params: Promise<{ id: string }> }
+): Promise<Metadata> {
+  const { id } = await params
+  return {
+    title: `Notice #${id}`,
+    description: `View details of Loksewa notice #${id} — vacancy, result, admit card, or syllabus update from Nepali government websites.`,
+    openGraph: {
+      title: `Notice #${id} | Loksewa Notice Hub`,
+      description: `View details of Loksewa notice #${id}.`,
+      type: 'website',
+    },
+  }
+}
 
 const sampleNotice: Notice = {
   id: 1,

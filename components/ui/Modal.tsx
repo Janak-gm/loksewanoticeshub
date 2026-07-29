@@ -45,7 +45,7 @@ export function Modal({ isOpen, onClose, title, children }: ModalProps) {
     >
       <div
         style={{
-          background: 'var(--bg-elevated)',
+          background: 'var(--bg-card)',
           border: '1px solid var(--border)',
           borderRadius: 'var(--radius-xl)',
           padding: 32,
@@ -79,7 +79,7 @@ export function Modal({ isOpen, onClose, title, children }: ModalProps) {
               background: 'none',
               border: 'none',
               cursor: 'pointer',
-              color: 'var(--text-muted)',
+              color: 'var(--text-3)',
               padding: 4,
               lineHeight: 1,
             }}

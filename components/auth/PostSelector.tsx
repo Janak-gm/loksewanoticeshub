@@ -41,7 +41,7 @@ export function PostSelector({ posts, selected, onSelect }: PostSelectorProps) {
         </label>
       ))}
       {posts.length === 0 && (
-        <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem' }}>
+        <p style={{ color: 'var(--text-3)', fontSize: '0.875rem' }}>
           No posts available for this category
         </p>
       )}

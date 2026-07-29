@@ -1,5 +1,16 @@
+import type { Metadata } from 'next'
 import { NoticeList } from '@/components/notices/NoticeList'
 import { FilterBar } from '@/components/notices/FilterBar'
+
+export const metadata: Metadata = {
+  title: 'All Notices',
+  description: 'Browse, filter, and search all government job notices, exam results, admit cards, and syllabus updates from 30+ Nepali government websites in one place.',
+  openGraph: {
+    title: 'All Notices | Loksewa Notice Hub',
+    description: 'Browse, filter, and search all government notices from 30+ Nepali government websites.',
+    type: 'website',
+  },
+}
 
 export default function NoticesPage() {
   return (

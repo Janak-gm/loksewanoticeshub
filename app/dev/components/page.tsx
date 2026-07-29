@@ -325,7 +325,7 @@ export default function DevComponentsPage() {
         {section('19 · Bookmark Button', (
           <div className="card" style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
             <BookmarkButton isBookmarked={bookmarked} onToggle={() => setBookmarked(!bookmarked)} itemType="notice" itemId={1} />
-            <span style={{ fontSize: '0.875rem', color: 'var(--text-muted)' }}>{bookmarked ? 'Bookmarked' : 'Not bookmarked'}</span>
+            <span style={{ fontSize: '0.875rem', color: 'var(--text-3)' }}>{bookmarked ? 'Bookmarked' : 'Not bookmarked'}</span>
           </div>
         ))}
 
@@ -338,11 +338,11 @@ export default function DevComponentsPage() {
                 { name: 'Accent Hover', color: 'var(--accent-hover)', light: true },
                 { name: 'Accent Subtle', color: 'var(--accent-subtle)' },
                 { name: 'Background', color: 'var(--bg)' },
-                { name: 'Elevated', color: 'var(--bg-elevated)' },
+                { name: 'Elevated', color: 'var(--bg-card)' },
                 { name: 'Muted', color: 'var(--bg-muted)' },
                 { name: 'Text', color: 'var(--text)', light: true },
                 { name: 'Text Secondary', color: 'var(--text-secondary)', light: true },
-                { name: 'Text Muted', color: 'var(--text-muted)', light: true },
+                { name: 'Text Muted', color: 'var(--text-3)', light: true },
                 { name: 'Border', color: 'var(--border)' },
                 { name: 'Border Strong', color: 'var(--border-strong)' },
                 { name: 'Nav BG', color: 'var(--nav-bg)' },

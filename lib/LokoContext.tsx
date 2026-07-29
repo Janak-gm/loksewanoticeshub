@@ -97,7 +97,7 @@ export function useAuth() {
 
 export function LokoProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>('light')
-  const [lang, setLangState] = useState<Lang>('en')
+  const [lang, setLangState] = useState<Lang>('ne')
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
@@ -106,12 +106,13 @@ export function LokoProvider({ children }: { children: React.ReactNode }) {
     const initialTheme = savedTheme || (prefersDark ? 'dark' : 'light')
 
     const savedLang = localStorage.getItem('loko-lang') as Lang | null
-    const initialLang = savedLang || 'en'
+    const initialLang = savedLang || 'ne'
 
     setThemeState(initialTheme)
     setLangState(initialLang)
     document.documentElement.setAttribute('data-theme', initialTheme)
     document.documentElement.setAttribute('data-lang', initialLang)
+    document.documentElement.lang = initialLang
     setMounted(true)
   }, [])
 
@@ -125,6 +126,7 @@ export function LokoProvider({ children }: { children: React.ReactNode }) {
     setLangState(l)
     localStorage.setItem('loko-lang', l)
     document.documentElement.setAttribute('data-lang', l)
+    document.documentElement.lang = l
   }, [])
 
   const toggleTheme = useCallback(() => {

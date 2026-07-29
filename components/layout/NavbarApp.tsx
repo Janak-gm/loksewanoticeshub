@@ -8,6 +8,14 @@ import { MobileMenuApp } from './MobileMenuApp'
 export function NavbarApp() {
   const { theme, toggleTheme, lang, toggleLang } = useLoko()
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [searchQuery, setSearchQuery] = useState('')
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (searchQuery.trim()) {
+      window.location.href = `/notices?q=${encodeURIComponent(searchQuery.trim())}`
+    }
+  }
 
   return (
     <>
@@ -19,10 +27,10 @@ export function NavbarApp() {
             <span className="lang-ne">लोकसेवा <span className="a">नोटिस</span> हब</span>
           </a>
 
-          <div className="nav-app-search">
+          <form className="nav-app-search" onSubmit={handleSearch}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="search" placeholder="Search notices..." aria-label="Search notices" />
-          </div>
+            <input type="search" placeholder="Search notices..." aria-label="Search notices" value={searchQuery} onChange={e => setSearchQuery(e.target.value)} />
+          </form>
 
           <div className="nav-app-links">
             <a href="/notices"><span className="lang-en">Notices</span><span className="lang-ne">सूचनाहरू</span></a>

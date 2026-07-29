@@ -17,7 +17,7 @@ export function PreferenceConfirmation({ category, posts, onConfirm, onBack }: P
         <p
           style={{
             fontSize: '0.8125rem',
-            color: 'var(--text-muted)',
+            color: 'var(--text-3)',
             marginBottom: 12,
             fontWeight: 600,
           }}

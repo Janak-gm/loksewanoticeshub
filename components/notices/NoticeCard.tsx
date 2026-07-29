@@ -1,5 +1,6 @@
 'use client'
 
+import { useLoko } from '@/lib/LokoContext'
 import type { Notice } from '@/types'
 
 const typeStyles: Record<string, string> = {
@@ -21,6 +22,7 @@ const typeLabels: Record<string, { en: string; ne: string }> = {
 }
 
 export function NoticeCard({ notice, index }: { notice: Notice; index: number }) {
+  const { lang } = useLoko()
   const t = typeStyles[notice.type] || 'v'
   const label = typeLabels[notice.type] || { en: 'Notice', ne: 'सूचना' }
 
@@ -30,7 +32,7 @@ export function NoticeCard({ notice, index }: { notice: Notice; index: number })
         <span className="num">{String(index + 1).padStart(2, '0')}</span>
         <div className="body">
           <div className="row1">
-            <span className={`type ${t}`}>{label.en}</span>
+            <span className={`type ${t}`}>{lang === 'ne' ? label.ne : label.en}</span>
             <span className="sep" />
             <span className="org">{notice.organization}</span>
           </div>

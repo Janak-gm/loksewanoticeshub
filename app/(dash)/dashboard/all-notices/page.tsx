@@ -18,15 +18,26 @@ const allNotices = [
 ]
 
 const typeStyles: Record<string, string> = { vacancy: 'v', result: 'r', admit_card: 'a', syllabus_update: 's' }
-const typeLabels: Record<string, string> = { vacancy: 'Vacancy', result: 'Result', admit_card: 'Admit Card', syllabus_update: 'Syllabus' }
-const categories = ['All', 'Vacancy', 'Result', 'Admit Card', 'Syllabus']
+const typeLabels: Record<string, { en: string; ne: string }> = {
+  vacancy: { en: 'Vacancy', ne: 'पदपूर्ति' },
+  result: { en: 'Result', ne: 'नतिजा' },
+  admit_card: { en: 'Admit Card', ne: 'प्रवेश पत्र' },
+  syllabus_update: { en: 'Syllabus', ne: 'पाठ्यक्रम' },
+}
+const categories: { key: string; en: string; ne: string }[] = [
+  { key: 'All', en: 'All', ne: 'सबै' },
+  { key: 'Vacancy', en: 'Vacancy', ne: 'पदपूर्ति' },
+  { key: 'Result', en: 'Result', ne: 'नतिजा' },
+  { key: 'Admit Card', en: 'Admit Card', ne: 'प्रवेश पत्र' },
+  { key: 'Syllabus', en: 'Syllabus', ne: 'पाठ्यक्रम' },
+]
 
 export default function DashAllNoticesPage() {
   const [search, setSearch] = useState('')
   const [activeCat, setActiveCat] = useState('All')
 
   const filtered = allNotices.filter(n => {
-    const matchType = activeCat === 'All' || typeLabels[n.type] === activeCat
+    const matchType = activeCat === 'All' || typeLabels[n.type]?.en === activeCat
     const matchSearch = !search || n.title.toLowerCase().includes(search.toLowerCase()) || n.org.toLowerCase().includes(search.toLowerCase())
     return matchType && matchSearch
   })
@@ -44,8 +55,9 @@ export default function DashAllNoticesPage() {
 
       <div className="pills" style={{ marginBottom: 16 }}>
         {categories.map(cat => (
-          <button key={cat} className={`pill${activeCat === cat ? ' active' : ''}`} onClick={() => setActiveCat(cat)}>
-            {cat}
+          <button key={cat.key} className={`pill${activeCat === cat.key ? ' active' : ''}`} onClick={() => setActiveCat(cat.key)}>
+            <span className="lang-en">{cat.en}</span>
+            <span className="lang-ne">{cat.ne}</span>
           </button>
         ))}
       </div>
@@ -68,7 +80,10 @@ export default function DashAllNoticesPage() {
             <div className="notice-num">
               <div className="body">
                 <div className="row1">
-                  <span className={`type ${typeStyles[n.type] || 'v'}`}>{typeLabels[n.type]}</span>
+                  <span className={`type ${typeStyles[n.type] || 'v'}`}>
+                    <span className="lang-en">{typeLabels[n.type]?.en || 'Vacancy'}</span>
+                    <span className="lang-ne">{typeLabels[n.type]?.ne || 'पदपूर्ति'}</span>
+                  </span>
                   <span className="sep" />
                   <span className="org">{n.org}</span>
                 </div>

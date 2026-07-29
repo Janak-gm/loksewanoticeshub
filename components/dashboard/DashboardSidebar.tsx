@@ -21,9 +21,14 @@ export function DashboardSidebar({ user }: DashboardSidebarProps) {
         </div>
         <div>
           <div style={{ fontWeight: 600, fontSize: '0.875rem', color: 'var(--text)' }}>
-            {user.name || 'User'}
+            {user.name || (
+              <>
+                <span className="lang-en">User</span>
+                <span className="lang-ne">प्रयोगकर्ता</span>
+              </>
+            )}
           </div>
-          <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+          <div style={{ fontSize: '0.75rem', color: 'var(--text-3)' }}>
             {user.email}
           </div>
         </div>
@@ -39,7 +44,8 @@ export function DashboardSidebar({ user }: DashboardSidebarProps) {
             fontWeight: 500,
           }}
         >
-          Edit Preferences
+          <span className="lang-en">Edit Preferences</span>
+          <span className="lang-ne">प्राथमिकताहरू सम्पादन गर्नुहोस्</span>
         </a>
         <a
           href="/bookmarks"
@@ -51,7 +57,8 @@ export function DashboardSidebar({ user }: DashboardSidebarProps) {
             fontWeight: 500,
           }}
         >
-          Bookmarks
+          <span className="lang-en">Bookmarks</span>
+          <span className="lang-ne">बुकमार्कहरू</span>
         </a>
         <a
           href="/auth/login"
@@ -63,7 +70,8 @@ export function DashboardSidebar({ user }: DashboardSidebarProps) {
             fontWeight: 500,
           }}
         >
-          Sign Out
+          <span className="lang-en">Sign Out</span>
+          <span className="lang-ne">साइन आउट</span>
         </a>
       </div>
     </div>

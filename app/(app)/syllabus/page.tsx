@@ -16,6 +16,12 @@ export default function SyllabusPage() {
   const [category, setCategory] = useState<number | null>(null)
   const [post, setPost] = useState<number | null>(null)
 
+  const filtered = sampleSyllabuses.filter(s => {
+    if (category && s.categoryId !== category) return false
+    if (post && s.postId !== post) return false
+    return true
+  })
+
   return (
     <div className="container" style={{ paddingTop: 'calc(var(--nav-h) + var(--s-4))', paddingBottom: 'var(--s-16)' }}>
       <h1 className="section-title" style={{ marginBottom: 4 }}>
@@ -29,7 +35,7 @@ export default function SyllabusPage() {
       <div className="grid gap-6 items-start lg:grid-cols-[260px_1fr]">
         <SyllabusSidebar selectedCategory={category} selectedPost={post} onChange={(c, p) => { setCategory(c); setPost(p) }} />
         <div>
-          <SyllabusList syllabuses={sampleSyllabuses} />
+          <SyllabusList syllabuses={filtered} />
           <Pagination currentPage={1} totalPages={3} onPageChange={() => {}} />
         </div>
       </div>
