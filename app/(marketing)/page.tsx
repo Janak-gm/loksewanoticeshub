@@ -1,0 +1,19 @@
+import { HeroSection } from '@/components/landing/HeroSection'
+import { NoticeList } from '@/components/notices/NoticeList'
+import { FeatureGrid } from '@/components/landing/FeatureGrid'
+import { HowItWorks } from '@/components/landing/HowItWorks'
+import { CTASection } from '@/components/landing/CTASection'
+import { Marquee } from '@/components/ui/Marquee'
+
+export default function Home() {
+  return (
+    <>
+      <HeroSection />
+      <NoticeList preview />
+      <Marquee />
+      <FeatureGrid />
+      <HowItWorks />
+      <CTASection />
+    </>
+  )
+}

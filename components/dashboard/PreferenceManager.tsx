@@ -1,0 +1,114 @@
+'use client'
+
+import { useState } from 'react'
+import { useAuth, type UserPreference } from '@/lib/LokoContext'
+
+const categories = [
+  { id: 1, nameEn: 'Civil Service', nameNe: 'निजामती सेवा', posts: [{ id: 1, nameEn: 'Nayak Subba', nameNe: 'नायक सुब्बा' }, { id: 2, nameEn: 'Section Officer', nameNe: 'शाखा अधिकृत' }, { id: 3, nameEn: 'Kharidar', nameNe: 'खरिदार' }] },
+  { id: 2, nameEn: 'Banking', nameNe: 'बैंकिङ', posts: [{ id: 4, nameEn: 'Banking Assistant', nameNe: 'बैंकिङ सहायक' }, { id: 5, nameEn: 'Banking Officer', nameNe: 'बैंकिङ अधिकृत' }] },
+  { id: 3, nameEn: 'Police', nameNe: 'प्रहरी', posts: [{ id: 6, nameEn: 'Police Inspector', nameNe: 'प्रहरी निरीक्षक' }, { id: 7, nameEn: 'Police Constable', nameNe: 'प्रहरी जवान' }] },
+  { id: 4, nameEn: 'Education', nameNe: 'शिक्षा', posts: [{ id: 8, nameEn: 'Secondary Teacher', nameNe: 'माध्यमिक शिक्षक' }, { id: 9, nameEn: 'Primary Teacher', nameNe: 'प्राथमिक शिक्षक' }] },
+  { id: 5, nameEn: 'Health', nameNe: 'स्वास्थ्य', posts: [{ id: 10, nameEn: 'Staff Nurse', nameNe: 'स्टाफ नर्स' }, { id: 11, nameEn: 'Health Inspector', nameNe: 'स्वास्थ्य निरीक्षक' }] },
+]
+
+export function PreferenceManager({ onClose }: { onClose: () => void }) {
+  const { preferences, setPreferences } = useAuth()
+  const [selected, setSelected] = useState<UserPreference[]>(preferences)
+  const [activeCat, setActiveCat] = useState<number | null>(null)
+
+  const togglePost = (catId: number, catName: string, postId: number, postName: string) => {
+    setSelected(prev => {
+      const exists = prev.some(p => p.postId === postId)
+      if (exists) return prev.filter(p => p.postId !== postId)
+      return [...prev, { categoryId: catId, categoryName: catName, postId, postName }]
+    })
+  }
+
+  const isSelected = (postId: number) => selected.some(p => p.postId === postId)
+
+  const handleSave = () => {
+    setPreferences(selected)
+    onClose()
+  }
+
+  return (
+    <div className="confirm-overlay">
+      <div className="confirm-modal" style={{ maxWidth: 500 }}>
+        <div className="confirm-title">
+          <span className="lang-en">My Preferences</span>
+          <span className="lang-ne">मेरा प्राथमिकताहरू</span>
+        </div>
+        <p style={{ fontSize: '.875rem', color: 'var(--text-2)', lineHeight: 1.6, marginBottom: 16 }}>
+          <span className="lang-en">Select the posts you are preparing for. You can select multiple.</span>
+          <span className="lang-ne">तपाईं तयारी गरिरहेको पदहरू चयन गर्नुहोस्। तपाईं धेरै चयन गर्न सक्नुहुन्छ।</span>
+        </p>
+
+        <div style={{ display: 'flex', gap: 12, marginBottom: 16, flexWrap: 'wrap' }}>
+          {categories.map(cat => (
+            <button
+              key={cat.id}
+              className={`pill${activeCat === cat.id ? ' active' : ''}`}
+              onClick={() => setActiveCat(activeCat === cat.id ? null : cat.id)}
+            >
+              <span className="lang-en">{cat.nameEn}</span>
+              <span className="lang-ne">{cat.nameNe}</span>
+            </button>
+          ))}
+        </div>
+
+        {activeCat && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginBottom: 16 }}>
+            {categories.find(c => c.id === activeCat)?.posts.map(post => (
+              <label
+                key={post.id}
+                style={{
+                  display: 'flex', alignItems: 'center', gap: 10, padding: '8px 12px',
+                  borderRadius: 'var(--r-md)', cursor: 'pointer',
+                  background: isSelected(post.id) ? 'var(--accent-subtle)' : 'transparent',
+                  border: `1px solid ${isSelected(post.id) ? 'var(--accent)' : 'var(--border)'}`,
+                  transition: 'all .15s var(--ease)',
+                }}
+              >
+                <input
+                  type="checkbox"
+                  checked={isSelected(post.id)}
+                  onChange={() => {
+                    const cat = categories.find(c => c.id === activeCat)!
+                    togglePost(activeCat, cat.nameEn, post.id, post.nameEn)
+                  }}
+                  style={{ accentColor: 'var(--accent)' }}
+                />
+                <span style={{ fontSize: '.875rem', color: 'var(--text)' }}>
+                  <span className="lang-en">{post.nameEn}</span>
+                  <span className="lang-ne">{post.nameNe}</span>
+                </span>
+              </label>
+            ))}
+          </div>
+        )}
+
+        {selected.length > 0 && (
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 16 }}>
+            {selected.map(p => (
+              <span key={p.postId} className="badge badge-v" style={{ cursor: 'pointer' }} onClick={() => togglePost(p.categoryId, p.categoryName, p.postId, p.postName)}>
+                <span className="lang-en">{p.postName}</span>
+                <span className="lang-ne">{p.postName}</span> &times;
+              </span>
+            ))}
+          </div>
+        )}
+
+        <div className="confirm-actions">
+          <button className="btn btn-ghost" onClick={onClose}>
+            <span className="lang-en">Cancel</span>
+            <span className="lang-ne">रद्द</span>
+          </button>
+          <button className="btn btn-primary" onClick={handleSave}>
+            <span className="lang-en">Save</span>
+            <span className="lang-ne">सुरक्षित</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
