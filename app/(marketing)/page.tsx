@@ -5,6 +5,7 @@ import { FeatureGrid } from '@/components/landing/FeatureGrid'
 import { HowItWorks } from '@/components/landing/HowItWorks'
 import { CTASection } from '@/components/landing/CTASection'
 import { Marquee } from '@/components/ui/Marquee'
+import { ScrollReveal } from '@/components/effects/ScrollReveal'
 
 export const metadata: Metadata = {
   title: 'Loksewa Notice Hub',
@@ -23,8 +24,8 @@ export default function Home() {
       <NoticeList preview />
       <Marquee />
       <FeatureGrid />
-      <HowItWorks />
-      <CTASection />
+      <ScrollReveal><HowItWorks /></ScrollReveal>
+      <ScrollReveal><CTASection /></ScrollReveal>
     </>
   )
 }

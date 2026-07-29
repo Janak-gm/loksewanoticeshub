@@ -1,11 +1,10 @@
 'use client'
 
-import { useState } from 'react'
 import { useLoko } from '@/lib/LokoContext'
+import { CursorEffect } from '@/components/effects/CursorEffect'
 
 export function HeroSection() {
   const { lang } = useLoko()
-  const [showFiltered, setShowFiltered] = useState(false)
   return (
     <section className="hero">
       <div className="hero-inner container">
@@ -73,20 +72,6 @@ export function HeroSection() {
                   <div className="lbl"><span className="lang-en">Fee</span><span className="lang-ne">शुल्क</span></div>
                 </div>
               </div>
-            </div>
-            <div className="hero-preview-toggle">
-              <button className={showFiltered ? '' : 'active'} onClick={() => setShowFiltered(false)}>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                <span className="lang-en">All Notices</span><span className="lang-ne">सबै सूचनाहरू</span>
-              </button>
-              <span className="hero-preview-toggle-sep">
-                <span className="lang-en">or</span><span className="lang-ne">वा</span>
-              </span>
-              <button className={showFiltered ? 'active' : ''} onClick={() => setShowFiltered(true)}>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-                <span className="lang-en">Filtered for:</span><span className="lang-ne">फिल्टर:</span>
-                <strong style={{ color: 'var(--accent)' }}>Nayak Subba</strong>
-              </button>
             </div>
             <div className="hero-trust">
               <span>
@@ -167,18 +152,12 @@ export function HeroSection() {
             </div>
 
             <div className="hero-feed">
-              {(showFiltered
-                ? ([
-                    { dot: 'v', textEn: 'Vacancy Announcement — Nayak Subba (2082/83)', textNe: 'पदपूर्ति सूचना — नायक सुब्बा (२०८२/८३)', dateEn: '2d ago', dateNe: '२ दिन अघि' },
-                    { dot: 'a', textEn: 'Admit Card — Nayak Subba Written Exam', textNe: 'प्रवेशपत्र — नायक सुब्बा लिखित परीक्षा', dateEn: '1d ago', dateNe: '१ दिन अघि' },
-                  ] as const)
-                : ([
-                    { dot: 'v', textEn: 'Vacancy Announcement — Nayak Subba (2082/83)', textNe: 'पदपूर्ति सूचना — नायक सुब्बा (२०८२/८३)', dateEn: '2d ago', dateNe: '२ दिन अघि' },
-                    { dot: 'r', textEn: 'Written Exam Result — Police Inspector (2079 batch)', textNe: 'लेखित परीक्षा नतिजा — प्रहरी निरीक्षक (२०७९ ब्याच)', dateEn: '4h ago', dateNe: '४ घण्टा अघि' },
-                    { dot: 'a', textEn: 'Admit Card Released — Banking Assistant Supervisor Exam', textNe: 'प्रवेशपत्र जारी — बैंकिङ सहायक सुपरभाइजर परीक्षा', dateEn: '1d ago', dateNe: '१ दिन अघि' },
-                    { dot: 's', textEn: 'Syllabus Update — Officer (1st Class Non-Gazetted)', textNe: 'पाठ्यक्रम अपडेट — अधिकृत (प्रथम श्रेणी)', dateEn: '3d ago', dateNe: '३ दिन अघि' },
-                  ] as const)
-              ).map((item, i) => (
+              {([
+                  { dot: 'v', textEn: 'Vacancy Announcement — Nayak Subba (2082/83)', textNe: 'पदपूर्ति सूचना — नायक सुब्बा (२०८२/८३)', dateEn: '2d ago', dateNe: '२ दिन अघि' },
+                  { dot: 'r', textEn: 'Written Exam Result — Police Inspector (2079 batch)', textNe: 'लेखित परीक्षा नतिजा — प्रहरी निरीक्षक (२०७९ ब्याच)', dateEn: '4h ago', dateNe: '४ घण्टा अघि' },
+                  { dot: 'a', textEn: 'Admit Card Released — Banking Assistant Supervisor Exam', textNe: 'प्रवेशपत्र जारी — बैंकिङ सहायक सुपरभाइजर परीक्षा', dateEn: '1d ago', dateNe: '१ दिन अघि' },
+                  { dot: 's', textEn: 'Syllabus Update — Officer (1st Class Non-Gazetted)', textNe: 'पाठ्यक्रम अपडेट — अधिकृत (प्रथम श्रेणी)', dateEn: '3d ago', dateNe: '३ दिन अघि' },
+                ] as const).map((item, i) => (
                 <div key={i} className="hero-feed-item">
                   <span className={`hfi-dot ${item.dot}`} />
                   <span className="hfi-text">{lang === 'ne' ? item.textNe : item.textEn}</span>
@@ -202,6 +181,7 @@ export function HeroSection() {
           ))}
         </div>
       </div>
+      <CursorEffect />
     </section>
   )
 }
