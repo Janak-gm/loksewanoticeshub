@@ -14,6 +14,7 @@ const categories = [
 export function PreferenceManager({ onClose = () => {} }: { onClose?: () => void }) {
   const { preferences, setPreferences } = useAuth()
   const [selected, setSelected] = useState<UserPreference[]>(preferences)
+  const [activeTab, setActiveTab] = useState<'posts' | 'notifications' | 'display'>('posts')
   const [activeCat, setActiveCat] = useState<number | null>(null)
 
   const togglePost = (catId: number, catName: string, postId: number, postName: string) => {
@@ -35,13 +36,40 @@ export function PreferenceManager({ onClose = () => {} }: { onClose?: () => void
     <div className="confirm-overlay">
       <div className="confirm-modal" style={{ maxWidth: 500 }}>
         <div className="confirm-title">
-          <span className="lang-en">My Preferences</span>
-          <span className="lang-ne">मेरा प्राथमिकताहरू</span>
+          <span className="lang-en">Settings</span>
+          <span className="lang-ne">सेटिङहरू</span>
         </div>
-        <p style={{ fontSize: '.875rem', color: 'var(--text-2)', lineHeight: 1.6, marginBottom: 16 }}>
-          <span className="lang-en">Select the posts you are preparing for. You can select multiple.</span>
-          <span className="lang-ne">तपाईं तयारी गरिरहेको पदहरू चयन गर्नुहोस्। तपाईं धेरै चयन गर्न सक्नुहुन्छ।</span>
-        </p>
+
+        <div className="flex gap-2 mb-4 border-b border-line">
+          <button
+            onClick={() => setActiveTab('posts')}
+            className={`px-4 py-2 text-small font-medium transition-colors ${activeTab === 'posts' ? 'text-accent border-b-2 border-accent -mb-px' : 'text-ink-2 hover:text-ink'}`}
+          >
+            <span className="lang-en">Posts</span>
+            <span className="lang-ne">पदहरू</span>
+          </button>
+          <button
+            onClick={() => setActiveTab('notifications')}
+            className={`px-4 py-2 text-small font-medium transition-colors ${activeTab === 'notifications' ? 'text-accent border-b-2 border-accent -mb-px' : 'text-ink-2 hover:text-ink'}`}
+          >
+            <span className="lang-en">Notifications</span>
+            <span className="lang-ne">सूचनाहरू</span>
+          </button>
+          <button
+            onClick={() => setActiveTab('display')}
+            className={`px-4 py-2 text-small font-medium transition-colors ${activeTab === 'display' ? 'text-accent border-b-2 border-accent -mb-px' : 'text-ink-2 hover:text-ink'}`}
+          >
+            <span className="lang-en">Display</span>
+            <span className="lang-ne">प्रदर्शन</span>
+          </button>
+        </div>
+
+        {activeTab === 'posts' && (
+          <>
+            <p style={{ fontSize: '.875rem', color: 'var(--text-2)', lineHeight: 1.6, marginBottom: 16 }}>
+              <span className="lang-en">Select the posts you are preparing for. You can select multiple.</span>
+              <span className="lang-ne">तपाईं तयारी गरिरहेको पदहरू चयन गर्नुहोस्। तपाईं धेरै चयन गर्न सक्नुहुन्छ।</span>
+            </p>
 
         <div style={{ display: 'flex', gap: 12, marginBottom: 16, flexWrap: 'wrap' }}>
           {categories.map(cat => (
@@ -95,6 +123,57 @@ export function PreferenceManager({ onClose = () => {} }: { onClose?: () => void
                 <span className="lang-ne">{p.postName}</span> &times;
               </span>
             ))}
+          </div>
+        )}
+          </>
+        )}
+
+        {activeTab === 'notifications' && (
+          <div className="space-y-4">
+            <div className="flex items-center justify-between p-3 bg-muted rounded-lg">
+              <div>
+                <div className="text-small font-medium text-ink">
+                  <span className="lang-en">Email Notifications</span>
+                  <span className="lang-ne">इमेल सूचनाहरू</span>
+                </div>
+                <div className="text-xs text-ink-2">
+                  <span className="lang-en">Receive updates via email</span>
+                  <span className="lang-ne">इमेल मार्फत अद्यावधिक प्राप्त गर्नुहोस्</span>
+                </div>
+              </div>
+              <input type="checkbox" className="w-4 h-4" style={{ accentColor: 'var(--accent)' }} />
+            </div>
+            <div className="flex items-center justify-between p-3 bg-muted rounded-lg">
+              <div>
+                <div className="text-small font-medium text-ink">
+                  <span className="lang-en">Browser Notifications</span>
+                  <span className="lang-ne">ब्राउजर सूचनाहरू</span>
+                </div>
+                <div className="text-xs text-ink-2">
+                  <span className="lang-en">Get instant browser alerts</span>
+                  <span className="lang-ne">तुरुन्त ब्राउजर चेतावनी पाउनुहोस्</span>
+                </div>
+              </div>
+              <input type="checkbox" className="w-4 h-4" style={{ accentColor: 'var(--accent)' }} />
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'display' && (
+          <div className="space-y-4">
+            <div className="p-3 bg-muted rounded-lg">
+              <div className="text-small font-medium text-ink mb-2">
+                <span className="lang-en">Compact View</span>
+                <span className="lang-ne">कम्प्याक्ट दृश्य</span>
+              </div>
+              <label className="flex items-center gap-2">
+                <input type="checkbox" className="w-4 h-4" style={{ accentColor: 'var(--accent)' }} />
+                <span className="text-xs text-ink-2">
+                  <span className="lang-en">Show more notices per page</span>
+                  <span className="lang-ne">प्रति पृष्ठ बढी सूचनाहरू देखाउनुहोस्</span>
+                </span>
+              </label>
+            </div>
           </div>
         )}
 

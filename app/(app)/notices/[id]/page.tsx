@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { NoticeDetail } from '@/components/notices/NoticeDetail'
 import { NoticeSourceLink } from '@/components/notices/NoticeSourceLink'
 import { RelatedNotices } from '@/components/notices/RelatedNotices'
+import { ShareButton } from '@/components/notices/ShareButton'
+import { Breadcrumb } from '@/components/ui/Breadcrumb'
 import type { Notice, Summary } from '@/types'
 
 export async function generateMetadata(
@@ -42,8 +44,20 @@ const sampleSummary: Summary = {
 
 export default async function NoticeDetailPage(props: { params: Promise<{ id: string }> }) {
   const params = await props.params
+  const noticeUrl = `${process.env.NEXT_PUBLIC_BASE_URL || 'https://loksewanotices.com'}/notices/${params.id}`
+  
   return (
     <div className="container" style={{ maxWidth: 800, paddingTop: 'calc(var(--nav-h) + var(--s-4))', paddingBottom: 'var(--s-16)' }}>
+      <Breadcrumb
+        items={[
+          { label: 'Notices', labelNe: 'सूचनाहरू', href: '/notices' },
+          { label: sampleNotice.title, labelNe: sampleNotice.title },
+        ]}
+      />
+      <div className="flex items-center justify-between mb-4">
+        <h1 className="sr-only">{sampleNotice.title}</h1>
+        <ShareButton url={noticeUrl} title={sampleNotice.title} />
+      </div>
       <NoticeDetail notice={sampleNotice} summary={sampleSummary} />
       <div style={{ marginTop: 24 }}>
         <NoticeSourceLink sourceUrl={sampleNotice.sourceUrl} pdfUrl={sampleNotice.pdfUrl} />

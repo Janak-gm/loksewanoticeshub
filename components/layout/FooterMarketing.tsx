@@ -24,25 +24,27 @@ export function FooterMarketing() {
           </a>
         </div>
 
-        <div className="f-mkt-col">
-          <h4><span className="lang-en">Explore</span><span className="lang-ne">अन्वेषण</span></h4>
-          <a href="/"><span className="lang-en">Home</span><span className="lang-ne">गृह</span></a>
-          <a href="/notices"><span className="lang-en">All Notices</span><span className="lang-ne">सबै सूचनाहरू</span></a>
-          <a href="/syllabus"><span className="lang-en">Syllabus Library</span><span className="lang-ne">पाठ्यक्रम पुस्तकालय</span></a>
-        </div>
+        <div className="f-mkt-nav">
+          <div className="f-mkt-col">
+            <h4><span className="lang-en">Explore</span><span className="lang-ne">अन्वेषण</span></h4>
+            <a href="/"><span className="lang-en">Home</span><span className="lang-ne">गृह</span></a>
+            <a href="/notices"><span className="lang-en">All Notices</span><span className="lang-ne">सबै सूचनाहरू</span></a>
+            <a href="/syllabus"><span className="lang-en">Syllabus Library</span><span className="lang-ne">पाठ्यक्रम पुस्तकालय</span></a>
+          </div>
 
-        <div className="f-mkt-col">
-          <h4><span className="lang-en">Company</span><span className="lang-ne">कम्पनी</span></h4>
-          <a href="/about"><span className="lang-en">About</span><span className="lang-ne">हाम्रो बारे</span></a>
-          <a href="/faq"><span className="lang-en">FAQ</span><span className="lang-ne">प्रायः सोधिने प्रश्नहरू</span></a>
-          <a href="/contact"><span className="lang-en">Contact Us</span><span className="lang-ne">सम्पर्क गर्नुहोस्</span></a>
-        </div>
+          <div className="f-mkt-col">
+            <h4><span className="lang-en">Company</span><span className="lang-ne">कम्पनी</span></h4>
+            <a href="/about"><span className="lang-en">About</span><span className="lang-ne">हाम्रो बारे</span></a>
+            <a href="/faq"><span className="lang-en">FAQ</span><span className="lang-ne">प्रायः सोधिने प्रश्नहरू</span></a>
+            <a href="/contact"><span className="lang-en">Contact Us</span><span className="lang-ne">सम्पर्क गर्नुहोस्</span></a>
+          </div>
 
-        <div className="f-mkt-col">
-          <h4><span className="lang-en">Legal</span><span className="lang-ne">कानुनी</span></h4>
-          <a href="/privacy"><span className="lang-en">Privacy Policy</span><span className="lang-ne">गोपनीयता नीति</span></a>
-          <a href="/terms"><span className="lang-en">Terms &amp; Conditions</span><span className="lang-ne">नियम र सर्तहरू</span></a>
-          <a href="/resources"><span className="lang-en">Resources</span><span className="lang-ne">स्रोतहरू</span></a>
+          <div className="f-mkt-col">
+            <h4><span className="lang-en">Legal</span><span className="lang-ne">कानुनी</span></h4>
+            <a href="/privacy"><span className="lang-en">Privacy Policy</span><span className="lang-ne">गोपनीयता नीति</span></a>
+            <a href="/terms"><span className="lang-en">Terms &amp; Conditions</span><span className="lang-ne">नियम र सर्तहरू</span></a>
+            <a href="/resources"><span className="lang-en">Resources</span><span className="lang-ne">स्रोतहरू</span></a>
+          </div>
         </div>
       </div>
 

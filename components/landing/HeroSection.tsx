@@ -1,7 +1,6 @@
 'use client'
 
 import { useLoko } from '@/lib/LokoContext'
-import { CursorEffect } from '@/components/effects/CursorEffect'
 
 export function HeroSection() {
   const { lang } = useLoko()
@@ -12,20 +11,12 @@ export function HeroSection() {
           <div>
             <h1>
               <span className="lang-en">
-                <span className="word">Every</span>{' '}
-                <span className="word">Nepal</span>{' '}
-                <span className="word">government</span><br />
-                <span className="word">notice.</span>{' '}
-                <span className="word"><span className="a">One</span>{' '}<span className="a">place.</span></span><br />
-                <span className="word">Summarized.</span>
+                Every Nepal government notice.{' '}
+                <span className="a">One place.</span> Summarized.
               </span>
               <span className="lang-ne">
-                <span className="word">नेपाल</span>{' '}
-                <span className="word">सरकारको</span>{' '}
-                <span className="word">हरेक</span><br />
-                <span className="word">सूचना।</span>{' '}
-                <span className="word"><span className="a">एकै</span>{' '}<span className="a">ठाउँमा।</span></span><br />
-                <span className="word">सारांशित।</span>
+                नेपाल सरकारको हरेक सूचना।{' '}
+                <span className="a">एकै ठाउँमा।</span> सारांशित।
               </span>
             </h1>
             <p>
@@ -36,59 +27,36 @@ export function HeroSection() {
                 रिक्ति, नतिजा, प्रवेशपत्र, र पाठ्यक्रम अपडेटहरू — सबै एकै ठाउँमा। नेपाली र अंग्रेजीमा सजिलो सारांश पढ्नुहोस्, र तपाईंले तयारी गरिरहेको पदका सूचनाहरू स्वचालित रूपमा पाउनुहोस्।
               </span>
             </p>
+
+            <div className="hero-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input 
+                type="search" 
+                placeholder={lang === 'en' ? 'Search notices by post, category, or organization...' : 'पद, श्रेणी वा संस्थाद्वारा सूचना खोज्नुहोस्...'}
+                aria-label="Search notices" 
+                style={{ border: 'none', background: 'transparent', outline: 'none', fontFamily: 'var(--body)', fontSize: '0.875rem', width: '100%', color: 'var(--text)' }} 
+              />
+            </div>
+
             <div className="hero-cta">
               <a href="/notices" className="btn btn-primary btn-lg">
                 <span className="lang-en">Browse all notices</span>
                 <span className="lang-ne">सबै सूचनाहरू हेर्नुहोस्</span>
               </a>
-              <a href="/auth/signup" className="btn btn-light btn-lg">
-                <span className="lang-en">Create free account</span>
-                <span className="lang-ne">खाता खोल्नुहोस्</span>
-              </a>
             </div>
-            <div className="hero-search">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <input type="search" placeholder="Search notices by post, category, or organization..." aria-label="Search notices" style={{ border: 'none', background: 'transparent', outline: 'none', fontFamily: 'var(--body)', fontSize: '0.875rem', width: '100%', color: 'var(--text)' }} />
-            </div>
-            <div className="mobile-hero-preview">
-              <div className="mobile-hero-preview-header">
-                <span className="hcb">Vacancy</span>
-              </div>
-              <div className="mobile-hero-preview-title">
-                <span className="lang-en">Nayak Subba (2082/83)</span>
-                <span className="lang-ne">नायक सुब्बा (२०८२/८३)</span>
-              </div>
-              <div className="mobile-hero-preview-stats">
-                <div>
-                  <div className="num">385</div>
-                  <div className="lbl"><span className="lang-en">Posts</span><span className="lang-ne">पद</span></div>
+
+            <div className="hero-strip">
+              {[
+                { num: '12,458', labelEn: 'Notices', labelNe: 'सूचनाहरू' },
+                { num: '385', labelEn: 'Posts', labelNe: 'पदहरू' },
+                { num: '30+', labelEn: 'Sources', labelNe: 'स्रोतहरू' },
+                { num: 'Daily', labelEn: 'Updates', labelNe: 'अपडेटहरू' },
+              ].map((s, i) => (
+                <div key={i} className="hero-stat">
+                  <span className="num">{s.num}</span>
+                  <span className="lbl"><span className="lang-en">{s.labelEn}</span><span className="lang-ne">{s.labelNe}</span></span>
                 </div>
-                <div>
-                  <div className="num">Aug 15</div>
-                  <div className="lbl"><span className="lang-en">Deadline</span><span className="lang-ne">म्याद</span></div>
-                </div>
-                <div>
-                  <div className="num">रू 1,200</div>
-                  <div className="lbl"><span className="lang-en">Fee</span><span className="lang-ne">शुल्क</span></div>
-                </div>
-              </div>
-            </div>
-            <div className="hero-trust">
-              <span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                <span className="lang-en">No login to browse</span>
-                <span className="lang-ne">हेर्न लगइन आवश्यक छैन</span>
-              </span>
-              <span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-                <span className="lang-en">Bilingual NE / EN</span>
-                <span className="lang-ne">द्विभाषी NE / EN</span>
-              </span>
-              <span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-                <span className="lang-en">Mobile-first</span>
-                <span className="lang-ne">मोबाइल-प्रथम</span>
-              </span>
+              ))}
             </div>
           </div>
 
@@ -96,12 +64,8 @@ export function HeroSection() {
             <div className="hero-card">
               <div className="hero-card-top">
                 <span className="hero-card-label">
-                  <span className="lang-en">Featured &middot; July 29</span>
-                  <span className="lang-ne">विशेष &middot; साउन १३</span>
-                </span>
-                <span className="hero-card-time">
-                  <span className="lang-en">Latest vacancy</span>
-                  <span className="lang-ne">नयाँ रिक्ति</span>
+                  <span className="lang-en">Latest Notice</span>
+                  <span className="lang-ne">नवीनतम सूचना</span>
                 </span>
               </div>
               <div>
@@ -143,45 +107,16 @@ export function HeroSection() {
                 </div>
               </div>
               <div className="hero-card-foot">
-                <span className="org">Loksewa Aayog (Public Service Commission)</span>
+                <span className="org">Loksewa Aayog</span>
                 <span className="link">
                   <span className="lang-en">Read summary &rarr;</span>
                   <span className="lang-ne">सारांश पढ्नुहोस् &rarr;</span>
                 </span>
               </div>
             </div>
-
-            <div className="hero-feed">
-              {([
-                  { dot: 'v', textEn: 'Vacancy Announcement — Nayak Subba (2082/83)', textNe: 'पदपूर्ति सूचना — नायक सुब्बा (२०८२/८३)', dateEn: '2d ago', dateNe: '२ दिन अघि' },
-                  { dot: 'r', textEn: 'Written Exam Result — Police Inspector (2079 batch)', textNe: 'लेखित परीक्षा नतिजा — प्रहरी निरीक्षक (२०७९ ब्याच)', dateEn: '4h ago', dateNe: '४ घण्टा अघि' },
-                  { dot: 'a', textEn: 'Admit Card Released — Banking Assistant Supervisor Exam', textNe: 'प्रवेशपत्र जारी — बैंकिङ सहायक सुपरभाइजर परीक्षा', dateEn: '1d ago', dateNe: '१ दिन अघि' },
-                  { dot: 's', textEn: 'Syllabus Update — Officer (1st Class Non-Gazetted)', textNe: 'पाठ्यक्रम अपडेट — अधिकृत (प्रथम श्रेणी)', dateEn: '3d ago', dateNe: '३ दिन अघि' },
-                ] as const).map((item, i) => (
-                <div key={i} className="hero-feed-item">
-                  <span className={`hfi-dot ${item.dot}`} />
-                  <span className="hfi-text">{lang === 'ne' ? item.textNe : item.textEn}</span>
-                  <span className="hfi-date">{lang === 'ne' ? item.dateNe : item.dateEn}</span>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
-
-        <div className="hero-strip">
-          {[
-            { num: '1,200+', labelEn: 'Notices collected', labelNe: 'सूचनाहरू सङ्कलित' },
-            { num: '30+', labelEn: 'Websites covered', labelNe: 'वेबसाइटहरू समावेश' },
-            { num: 'NE / EN', labelEn: 'Bilingual summaries', labelNe: 'द्विभाषी सारांश' },
-          ].map((s, i) => (
-            <div key={i} className="hero-stat">
-              <span className="num">{s.num}</span>
-              <span className="lbl"><span className="lang-en">{s.labelEn}</span><span className="lang-ne">{s.labelNe}</span></span>
-            </div>
-          ))}
-        </div>
       </div>
-      <CursorEffect />
     </section>
   )
 }

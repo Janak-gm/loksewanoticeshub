@@ -12,46 +12,55 @@ const sources = [
 ]
 
 export default function ResourcesPage() {
-  const { lang } = useLoko()
-
   return (
     <div className="container" style={{ paddingTop: 'calc(var(--nav-h) + var(--s-4))', paddingBottom: 'var(--s-16)' }}>
-      <div style={{ maxWidth: 720 }}>
-        <h1 style={{ fontFamily: 'var(--display)', fontWeight: 700, fontSize: '2rem', marginBottom: 8, color: 'var(--text)' }}>
+      <div style={{ maxWidth: 800 }}>
+        <h1 className="section-title" style={{ marginBottom: 4 }}>
           <span className="lang-en">Official Sources</span>
           <span className="lang-ne">आधिकारिक स्रोतहरू</span>
         </h1>
-        <p style={{ color: 'var(--text-2)', lineHeight: 1.7, fontSize: '0.9375rem', marginBottom: 32 }}>
-          <span className="lang-en">Loksewa Notice Hub collects notices from these government websites. Click any link to visit the official source directly.</span>
-          <span className="lang-ne">लोकसेवा नोटिस हबले यी सरकारी वेबसाइटहरूबाट सूचनाहरू सङ्कलन गर्दछ। आधिकारिक स्रोतमा सिधै जान कुनै पनि लिंकमा क्लिक गर्नुहोस्।</span>
+        <p className="section-sub" style={{ marginBottom: 40 }}>
+          <span className="lang-en">We collect notices from these trusted government websites. All data is sourced directly from official portals.</span>
+          <span className="lang-ne">हामी यी विश्वसनीय सरकारी वेबसाइटहरूबाट सूचनाहरू सङ्कलन गर्छौं। सबै डाटा सिधै आधिकारिक पोर्टलबाट लिइन्छ।</span>
         </p>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {sources.map((s, i) => (
             <a
               key={i}
               href={s.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="card card-hover"
-              style={{ display: 'block', textDecoration: 'none', padding: 'var(--s-4) var(--s-5)' }}
+              className="card card-hover group"
+              style={{ display: 'flex', flexDirection: 'column', textDecoration: 'none', padding: 'var(--s-4)' }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
-                <div style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: '0.9375rem', color: 'var(--text)' }}>
+              <div className="flex items-start justify-between mb-2">
+                <div className="font-semibold text-small text-ink group-hover:text-accent transition-colors">
                   <span className="lang-en">{s.nameEn}</span>
                   <span className="lang-ne">{s.nameNe}</span>
                 </div>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ width: 14, height: 14, color: 'var(--text-3)', flexShrink: 0 }}><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 text-ink-3 group-hover:text-accent flex-shrink-0 transition-colors" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
               </div>
-              <div style={{ fontSize: '0.8125rem', color: 'var(--text-3)', lineHeight: 1.5, fontFamily: 'var(--mono)' }}>
+              <div className="text-xs text-ink-3 font-mono mb-2">
                 {s.url.replace('https://', '')}
               </div>
-              <div style={{ fontSize: '0.8125rem', color: 'var(--text-2)', lineHeight: 1.6, marginTop: 6 }}>
+              <div className="text-xs text-ink-2 leading-relaxed">
                 <span className="lang-en">{s.descEn}</span>
                 <span className="lang-ne">{s.descNe}</span>
               </div>
             </a>
           ))}
+        </div>
+
+        <div className="mt-12 p-4 bg-muted border border-line rounded-lg">
+          <h2 className="text-small font-semibold text-ink mb-2">
+            <span className="lang-en">Data Freshness</span>
+            <span className="lang-ne">डाटा ताजापन</span>
+          </h2>
+          <p className="text-xs text-ink-2 leading-relaxed">
+            <span className="lang-en">Our system checks these sources every 3 hours for new notices. All content is attributed to the original source with direct links for verification.</span>
+            <span className="lang-ne">हाम्रो प्रणालीले यी स्रोतहरूलाई हरेक ३ घण्टामा नयाँ सूचनाहरूको लागि जाँच गर्दछ। सबै सामग्री प्रमाणिकरणको लागि प्रत्यक्ष लिङ्कहरूसहित मूल स्रोतमा श्रेय दिइन्छ।</span>
+          </p>
         </div>
       </div>
     </div>
