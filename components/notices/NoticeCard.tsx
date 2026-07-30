@@ -43,21 +43,21 @@ export function NoticeCard({ notice, index }: { notice: Notice; index: number })
   const title = lang === 'ne' && titleNeMap[notice.title] ? titleNeMap[notice.title] : notice.title
 
   return (
-    <div className="bg-card border border-line rounded-xl p-5 hover:border-line-strong hover:shadow-md transition-all duration-200">
-      <div className="flex items-start justify-between gap-3 mb-3">
+    <div className="bg-card border-[3px] border-border rounded-none p-5 shadow-[5px_5px_0_#000] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[7px_7px_0_#000] transition-none">
+      <div className="flex items-start justify-between gap-3 mb-4">
         <NoticeTypeBadge type={notice.type} label={lang === 'ne' ? label.ne : label.en} />
         {notice.deadline && <DeadlineBadge deadline={notice.deadline} />}
       </div>
 
-      <h3 className="text-h3 font-display font-bold text-ink mb-3 leading-tight">
+      <h3 className="text-h3 font-display font-black text-ink mb-3 leading-tight">
         {title}
       </h3>
 
-      <div className="text-small text-ink-3 mb-2">
+      <div className="text-small text-ink-2 mb-3 font-semibold">
         {notice.organization}
       </div>
 
-      <div className="flex items-center gap-3 text-tiny text-ink-3 flex-wrap">
+      <div className="flex items-center gap-3 text-tiny text-ink-3 flex-wrap font-semibold">
         <span>
           <span className="lang-en">Posted:</span>
           <span className="lang-ne">प्रकाशित:</span>
@@ -75,7 +75,7 @@ export function NoticeCard({ notice, index }: { notice: Notice; index: number })
         )}
       </div>
 
-      <div className="border-t border-line mt-4 pt-4 flex items-center justify-between">
+      <div className="border-t-[3px] border-border mt-4 pt-4 flex items-center justify-between">
         <a 
           href={`/notices/${notice.id}`}
           className="text-small font-semibold text-accent hover:text-accent-hover transition-colors"

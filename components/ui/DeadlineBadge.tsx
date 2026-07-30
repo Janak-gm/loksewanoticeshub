@@ -10,24 +10,15 @@ export function DeadlineBadge({ deadline }: DeadlineBadgeProps) {
   const daysLeft = Math.ceil((parsed - now) / (1000 * 60 * 60 * 24))
   
   if (daysLeft > 14) return null
-  
-  let className = 'px-3 py-1.5 rounded-full inline-flex items-center gap-1.5 font-bold text-xs uppercase tracking-wide'
-  let label = `${daysLeft} DAYS`
-  
   if (daysLeft < 0) return null
   
-  if (daysLeft <= 3) {
-    className += ' bg-urgent text-white animate-pulse'
-  } else if (daysLeft <= 7) {
-    className += ' bg-warn text-amber-950'
-  } else {
-    className += ' bg-accent text-white'
-  }
+  const isUrgent = daysLeft <= 7
   
   return (
-    <div className={className}>
-      <span>⏰</span>
-      <span>{label}</span>
+    <div className={`${isUrgent ? 'bg-[#ff4757] text-white' : 'bg-white text-black'} border-[2px] border-black px-3 py-1.5 rounded-none inline-flex items-center gap-1.5 font-bold text-xs uppercase tracking-wider`}>
+      {isUrgent && <span>⚠️</span>}
+      <span className="lang-en">{daysLeft}d LEFT</span>
+      <span className="lang-ne">{daysLeft} दिन</span>
     </div>
   )
 }
