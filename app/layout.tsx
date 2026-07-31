@@ -31,7 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           })();
         `}} />
       </head>
-      <body>
+      <body suppressHydrationWarning>
         <a href="#main-content" className="skip-to-content">
           Skip to content
         </a>

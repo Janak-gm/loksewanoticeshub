@@ -22,15 +22,25 @@ const items: MarqueeItem[] = [
   { text: 'Ministry of Health', type: 'v' },
 ]
 
+const typeColors: Record<string, string> = {
+  v: 'var(--neo-green)',
+  r: 'var(--amber)',
+  a: 'var(--accent)',
+  s: 'var(--red)',
+}
+
 export function Marquee() {
   const doubled = [...items, ...items]
 
   return (
-    <div className="marquee-wrap">
-      <div className="marquee-track">
+    <div className="neo-marquee" aria-hidden="true">
+      <div className="neo-marquee-track">
         {doubled.map((item, i) => (
-          <span key={i} className="marquee-item">
-            <span className={`marquee-dot ${item.type}`} />
+          <span key={i} className="neo-marquee-item">
+            <span
+              className="neo-marquee-dot"
+              style={{ background: typeColors[item.type || 'v'] }}
+            />
             {item.text}
           </span>
         ))}
