@@ -683,8 +683,10 @@ body{font-family:var(--body);font-size:17px;background:var(--bg);color:var(--tex
 .neo-marquee::before,.neo-marquee::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none}
 .neo-marquee::before{left:0;background:linear-gradient(90deg,var(--bg-card),transparent)}
 .neo-marquee::after{right:0;background:linear-gradient(270deg,var(--bg-card),transparent)}
-.neo-marquee-track{display:flex;gap:var(--s-6);white-space:nowrap;animation:marqueeScroll 30s linear infinite;width:max-content}
-.neo-marquee-item{display:inline-flex;align-items:center;gap:8px;font-size:.8125rem;font-weight:700;color:var(--text);text-transform:uppercase;letter-spacing:.02em;padding:6px 14px;border:var(--neo-border-width) solid var(--border);background:var(--bg-muted);box-shadow:var(--neo-shadow-sm);flex-shrink:0}
+.neo-marquee-track{display:flex;gap:var(--s-6);white-space:nowrap;animation:marqueeScroll 120s linear infinite;width:max-content}
+.neo-marquee:hover .neo-marquee-track{animation-play-state:paused}
+.neo-marquee-item{display:inline-flex;align-items:center;gap:8px;font-size:.8125rem;font-weight:700;color:var(--text);text-transform:uppercase;letter-spacing:.02em;padding:6px 14px;border:var(--neo-border-width) solid var(--border);background:var(--bg-muted);box-shadow:2px 2px 0 var(--border);flex-shrink:0;cursor:pointer;transition:none}
+.neo-marquee-item:hover{transform:translate(5px,5px);box-shadow:none}
 .neo-marquee-dot{width:8px;height:8px;border:2px solid var(--border);flex-shrink:0}
 @keyframes marqueeScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 
