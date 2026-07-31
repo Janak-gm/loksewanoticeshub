@@ -52,10 +52,10 @@ interface ToastProps extends Toast {
 
 function Toast({ type, message, action, onClose }: ToastProps) {
   const styles = {
-    success: 'bg-ok-subtle border-ok text-ok',
-    error: 'bg-urgent-subtle border-urgent text-urgent',
-    info: 'bg-accent-subtle border-accent text-accent',
-    warning: 'bg-warn-subtle border-warn text-warn',
+    success: 'toast-neo-success',
+    error: 'toast-neo-error',
+    info: 'toast-neo-info',
+    warning: 'toast-neo-warning',
   }
 
   const icons = {
@@ -66,18 +66,18 @@ function Toast({ type, message, action, onClose }: ToastProps) {
   }
 
   return (
-    <div className={`${styles[type]} border rounded-lg p-4 shadow-lg flex items-center gap-3 min-w-[320px] max-w-md animate-slideUp`}>
+    <div className={`toast-neo ${styles[type]} p-4 flex items-center gap-3 min-w-[320px] max-w-md animate-slideUp`}>
       <span className="text-lg flex-shrink-0">{icons[type]}</span>
-      <p className="flex-1 text-small font-medium">{message}</p>
+      <p className="flex-1 text-small">{message}</p>
       {action && (
         <button
           onClick={action.onClick}
-          className="text-small font-semibold hover:underline flex-shrink-0"
+          className="text-small font-bold hover:underline flex-shrink-0"
         >
           {action.label}
         </button>
       )}
-      <button onClick={onClose} className="text-ink-3 hover:text-ink flex-shrink-0">
+      <button onClick={onClose} className="flex-shrink-0 font-bold hover:opacity-70">
         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
         </svg>

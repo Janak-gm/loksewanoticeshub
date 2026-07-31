@@ -249,8 +249,9 @@ body{font-family:var(--body);font-size:17px;background:var(--bg);color:var(--tex
 .btn-ghost:hover{background:var(--bg-muted);box-shadow:var(--neo-shadow-sm)}
 .btn-light{background:var(--bg-muted);color:var(--text);border-color:var(--border)}
 .btn-light:hover{background:var(--bg)}
-.btn-google{background:var(--bg-card);color:var(--text);border-color:var(--border);width:100%;justify-content:center}
-.btn-google:hover{background:var(--bg-muted)}
+.btn-google{background:var(--bg-card);color:var(--text);border:var(--neo-border-width) solid var(--border);width:100%;justify-content:center;box-shadow:var(--neo-shadow-sm);font-weight:700;transition:none}
+.btn-google:hover{transform:translate(-2px,-2px);box-shadow:var(--neo-shadow-md)}
+.btn-google:active{transform:translate(2px,2px);box-shadow:none}
 .btn-amber{background:var(--amber);color:var(--text);border-color:var(--border);font-weight:700}
 
 /* ── Badges (neobrutalism) ── */
@@ -438,15 +439,15 @@ body{font-family:var(--body);font-size:17px;background:var(--bg);color:var(--tex
 .empty-state h3{font-family:var(--display);font-weight:600;font-size:1.0625rem;margin-bottom:var(--s-1);color:var(--text)}
 .empty-state p{font-size:.875rem;color:var(--text-3);margin-bottom:var(--s-5);line-height:1.6}
 
-/* ── Auth ── */
+/* ── Auth (neobrutalism) ── */
 .auth-wrap{display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:var(--s-8);background:var(--bg)}
-.auth-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);padding:var(--s-8);width:100%;max-width:400px;box-shadow:var(--shadow-lg)}
-.auth-card h2{font-family:var(--display);font-weight:700;font-size:1.5rem;margin-bottom:var(--s-1);color:var(--text)}
-.auth-card .sub{font-size:.875rem;color:var(--text-3);margin-bottom:var(--s-6);line-height:1.6}
-.auth-card .divider{display:flex;align-items:center;gap:var(--s-3);margin:var(--s-5) 0;color:var(--text-3);font-size:.75rem}
-.auth-card .divider::before,.auth-card .divider::after{content:'';flex:1;height:1px;background:var(--border)}
-.auth-card .footer-text{text-align:center;margin-top:var(--s-5);font-size:.8125rem;color:var(--text-3)}
-.auth-card .footer-text a{font-weight:600}
+.auth-card{background:var(--bg-card);border:var(--neo-border-width-thick) solid var(--border);border-radius:0;padding:var(--s-8);width:100%;max-width:400px;box-shadow:var(--neo-shadow-lg)}
+.auth-card h2{font-family:var(--display);font-weight:900;font-size:1.5rem;margin-bottom:var(--s-1);color:var(--text);text-transform:uppercase;letter-spacing:-.02em}
+.auth-card .sub{font-size:.875rem;color:var(--text-3);margin-bottom:var(--s-6);line-height:1.6;font-weight:600}
+.auth-card .divider{display:flex;align-items:center;gap:var(--s-3);margin:var(--s-5) 0;color:var(--text-3);font-size:.75rem;font-weight:700;text-transform:uppercase}
+.auth-card .divider::before,.auth-card .divider::after{content:'';flex:1;height:var(--neo-border-width);background:var(--border)}
+.auth-card .footer-text{text-align:center;margin-top:var(--s-5);font-size:.8125rem;color:var(--text-3);font-weight:600}
+.auth-card .footer-text a{font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .auth-fields{display:flex;flex-direction:column;gap:var(--s-4)}
 
 /* ── Footer (neobrutalism) ── */
@@ -656,5 +657,20 @@ body{font-family:var(--body);font-size:17px;background:var(--bg);color:var(--tex
 
 /* Hero accent underline animation */
 .hero h1 .a{color:var(--accent);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px;text-decoration-thickness:2px}
+
+/* ══════════════ TOAST (neobrutalism) ══════════════ */
+.toast-neo{border:var(--neo-border-width-thick) solid var(--border);border-radius:0;box-shadow:var(--neo-shadow-md);font-weight:600;transition:none}
+.toast-neo-success{background:var(--emerald);color:#000}
+.toast-neo-error{background:var(--red);color:#fff}
+.toast-neo-info{background:var(--accent);color:#fff}
+.toast-neo-warning{background:var(--amber);color:#000}
+
+/* ══════════════ MODAL (neobrutalism) ══════════════ */
+.modal-neo-overlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);padding:20px}
+.modal-neo{background:var(--bg-card);border:var(--neo-border-width-thick) solid var(--border);border-radius:0;padding:var(--s-8);width:100%;max-width:480px;box-shadow:var(--neo-shadow-lg);position:relative}
+.modal-neo h2{font-family:var(--display);font-weight:900;font-size:1.25rem;color:var(--text);text-transform:uppercase;letter-spacing:-.01em}
+.modal-neo-close{background:var(--bg-card);border:var(--neo-border-width) solid var(--border);cursor:pointer;color:var(--text);padding:6px;display:flex;box-shadow:var(--neo-shadow-sm);transition:none}
+.modal-neo-close:hover{transform:translate(-2px,-2px);box-shadow:var(--neo-shadow-md)}
+.modal-neo-close:active{transform:translate(2px,2px);box-shadow:none}
 
 

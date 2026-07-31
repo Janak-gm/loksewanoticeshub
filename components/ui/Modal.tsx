@@ -31,30 +31,9 @@ export function Modal({ isOpen, onClose, title, children }: ModalProps) {
       onClick={(e) => {
         if (e.target === overlayRef.current) onClose()
       }}
-      style={{
-        position: 'fixed',
-        inset: 0,
-        zIndex: 1000,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        background: 'rgba(0,0,0,0.5)',
-        backdropFilter: 'blur(4px)',
-        padding: 20,
-      }}
+      className="modal-neo-overlay"
     >
-      <div
-        style={{
-          background: 'var(--bg-card)',
-          border: '1px solid var(--border)',
-          borderRadius: 'var(--radius-xl)',
-          padding: 32,
-          width: '100%',
-          maxWidth: 480,
-          boxShadow: 'var(--shadow-xl)',
-          position: 'relative',
-        }}
-      >
+      <div className="modal-neo">
         <div
           style={{
             display: 'flex',
@@ -63,26 +42,10 @@ export function Modal({ isOpen, onClose, title, children }: ModalProps) {
             marginBottom: 20,
           }}
         >
-          <h2
-            style={{
-              fontFamily: 'var(--display)',
-              fontWeight: 700,
-              fontSize: '1.25rem',
-              color: 'var(--text)',
-            }}
-          >
-            {title}
-          </h2>
+          <h2>{title}</h2>
           <button
             onClick={onClose}
-            style={{
-              background: 'none',
-              border: 'none',
-              cursor: 'pointer',
-              color: 'var(--text-3)',
-              padding: 4,
-              lineHeight: 1,
-            }}
+            className="modal-neo-close"
           >
             <svg
               viewBox="0 0 24 24"

@@ -13,35 +13,39 @@ export function PostSelector({ posts, selected, onSelect }: PostSelectorProps) {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-      {posts.map((post) => (
-        <label
-          key={post.id}
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 12,
-            padding: '10px 14px',
-            border: `1.5px solid ${selected.includes(post.id) ? 'var(--accent)' : 'var(--border)'}`,
-            borderRadius: 'var(--radius-md)',
-            background: selected.includes(post.id) ? 'var(--accent-subtle)' : 'transparent',
-            cursor: 'pointer',
-            transition: 'var(--transition)',
-            fontSize: '0.875rem',
-            color: selected.includes(post.id) ? 'var(--accent)' : 'var(--text)',
-            fontWeight: selected.includes(post.id) ? 600 : 400,
-          }}
-        >
-          <input
-            type="checkbox"
-            checked={selected.includes(post.id)}
-            onChange={() => toggle(post.id)}
-            style={{ accentColor: 'var(--accent)' }}
-          />
-          {post.title}
-        </label>
-      ))}
+      {posts.map((post) => {
+        const isSelected = selected.includes(post.id)
+        return (
+          <label
+            key={post.id}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 12,
+              padding: '12px 14px',
+              border: `3px solid ${isSelected ? 'var(--accent)' : 'var(--border)'}`,
+              borderRadius: 0,
+              background: isSelected ? 'var(--accent-subtle)' : 'transparent',
+              cursor: 'pointer',
+              transition: 'none',
+              fontSize: '0.875rem',
+              color: isSelected ? 'var(--accent)' : 'var(--text)',
+              fontWeight: isSelected ? 700 : 600,
+              boxShadow: isSelected ? '3px 3px 0 #000' : 'none',
+            }}
+          >
+            <input
+              type="checkbox"
+              checked={isSelected}
+              onChange={() => toggle(post.id)}
+              style={{ accentColor: 'var(--accent)', width: 18, height: 18 }}
+            />
+            {post.title}
+          </label>
+        )
+      })}
       {posts.length === 0 && (
-        <p style={{ color: 'var(--text-3)', fontSize: '0.875rem' }}>
+        <p style={{ color: 'var(--text-3)', fontSize: '0.875rem', fontWeight: 600 }}>
           No posts available for this category
         </p>
       )}
