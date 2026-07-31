@@ -246,6 +246,8 @@ body{font-family:var(--body);font-size:17px;background:var(--bg);color:var(--tex
 .btn-primary:hover{background:var(--accent-h)}
 .btn-outline{background:var(--bg);color:var(--text);border-color:var(--border)}
 .btn-outline:hover{background:var(--bg-muted)}
+.hero-cta .btn-outline:hover{transform:none;box-shadow:var(--neo-shadow-md);background:var(--bg-muted)}
+.hero-cta .btn-outline:active{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--border)}
 .btn-ghost{background:transparent;color:var(--text);border-color:var(--border);box-shadow:none}
 .btn-ghost:hover{background:var(--bg-muted);box-shadow:var(--neo-shadow-sm)}
 .btn-light{background:var(--bg-muted);color:var(--text);border-color:var(--border)}
