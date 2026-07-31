@@ -31,11 +31,11 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
   }
 
   return (
-    <div className="flex items-center justify-center gap-1 pt-8">
+    <div className="flex items-center justify-center gap-2 pt-8">
       <button
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
-        className="px-3 py-2 rounded-lg border border-line text-small font-medium text-ink-2 hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+        className="px-4 py-2 rounded-none border-[3px] border-black text-small font-bold text-black bg-white hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[5px_5px_0_#000] disabled:opacity-40 disabled:cursor-not-allowed transition-none shadow-[3px_3px_0_#000] uppercase tracking-wide"
       >
         <span className="lang-en">← Prev</span>
         <span className="lang-ne">← अघिल्लो</span>
@@ -44,14 +44,14 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
       {pages.map((page, index) => (
         <div key={index}>
           {page === '...' ? (
-            <span className="px-2 text-ink-3">...</span>
+            <span className="px-2 text-ink font-bold">...</span>
           ) : (
             <button
               onClick={() => onPageChange(page as number)}
-              className={`px-4 py-2 rounded-lg text-small font-medium min-w-[40px] transition-colors ${
+              className={`px-4 py-2 rounded-none text-small font-bold min-w-[44px] transition-none border-[3px] border-black ${
                 currentPage === page
-                  ? 'bg-accent text-white'
-                  : 'border border-line text-ink-2 hover:bg-muted'
+                  ? 'bg-[#ff6b35] text-white translate-x-[2px] translate-y-[2px] shadow-none'
+                  : 'bg-white text-black shadow-[3px_3px_0_#000] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[5px_5px_0_#000]'
               }`}
             >
               {page}
@@ -63,7 +63,7 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
       <button
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
-        className="px-3 py-2 rounded-lg border border-line text-small font-medium text-ink-2 hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+        className="px-4 py-2 rounded-none border-[3px] border-black text-small font-bold text-black bg-white hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[5px_5px_0_#000] disabled:opacity-40 disabled:cursor-not-allowed transition-none shadow-[3px_3px_0_#000] uppercase tracking-wide"
       >
         <span className="lang-en">Next →</span>
         <span className="lang-ne">अर्को →</span>
