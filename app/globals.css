@@ -466,9 +466,9 @@ body{font-family:var(--body);font-size:17px;background:var(--bg);color:var(--tex
 .f-mkt-brand p{font-size:.875rem;line-height:1.6;max-width:340px;color:var(--footer-text);margin-bottom:var(--s-5);font-weight:500}
 .f-mkt-nav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--s-4)}
 @media(min-width:640px){.f-mkt-nav{gap:var(--s-8)}}
-.f-mkt-col h4{color:var(--footer-heading);font-size:.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:var(--s-3);padding-bottom:var(--s-2);border-bottom:var(--neo-border-width) solid var(--footer-border)}
-.f-mkt-col a{display:block;color:var(--footer-text);font-size:.875rem;padding:4px 0;transition:none;font-weight:600}
-.f-mkt-col a:hover{color:var(--footer-heading)}
+.f-mkt-col h4{color:var(--footer-heading);font-size:.75rem;font-weight:900;text-transform:uppercase;letter-spacing:.06em;margin-bottom:var(--s-3);border-bottom:none}
+.f-mkt-col a{display:block;color:var(--footer-text-3);font-size:.875rem;padding:4px 0;transition:none;font-weight:500}
+.f-mkt-col a:hover{color:var(--neo-pink)}
 .f-mkt-bot{border-top:var(--neo-border-width) solid var(--footer-border);margin-top:var(--s-8);padding:var(--s-4) var(--s-5);font-size:.75rem;color:var(--footer-text-3);font-weight:600}
 @media(min-width:640px){.f-mkt-bot{padding-left:var(--s-8);padding-right:var(--s-8)}}
 @media(min-width:1024px){.f-mkt-bot{padding-left:var(--s-8);padding-right:var(--s-8)}}
