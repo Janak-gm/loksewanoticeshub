@@ -27,7 +27,7 @@ export function DateRangePicker({ from, to, onChange }: DateRangePickerProps) {
             type="date"
             value={from}
             onChange={e => onChange(e.target.value, to)}
-            className="w-full px-3 py-2 bg-card border border-line rounded-lg text-small text-ink focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none"
+            className="w-full px-3 py-2 bg-card border-3 border-line rounded-none text-small text-ink focus:border-accent outline-none"
             aria-label={lang === 'en' ? 'From date' : 'देखि मिति'}
           />
         </div>
@@ -40,7 +40,7 @@ export function DateRangePicker({ from, to, onChange }: DateRangePickerProps) {
             type="date"
             value={to}
             onChange={e => onChange(from, e.target.value)}
-            className="w-full px-3 py-2 bg-card border border-line rounded-lg text-small text-ink focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none"
+            className="w-full px-3 py-2 bg-card border-3 border-line rounded-none text-small text-ink focus:border-accent outline-none"
             aria-label={lang === 'en' ? 'To date' : 'सम्म मिति'}
           />
         </div>

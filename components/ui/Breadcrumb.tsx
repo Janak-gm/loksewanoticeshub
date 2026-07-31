@@ -21,7 +21,7 @@ export function Breadcrumb({ items }: BreadcrumbProps) {
             </svg>
           )}
             {item.href ? (
-              <Link href={item.href} className="hover:text-accent transition-colors">
+              <Link href={item.href} className="hover:text-accent font-bold">
                 <span className="lang-en">{item.label}</span>
                 {item.labelNe && <span className="lang-ne">{item.labelNe}</span>}
               </Link>
