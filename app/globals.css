@@ -163,6 +163,7 @@ body{font-family:var(--body);font-size:17px;background:var(--bg);color:var(--tex
 /* ── Icon btn (neobrutalism) ── */
 .icon-btn{width:36px;height:36px;border-radius:var(--r-md);border:var(--neo-border-width) solid var(--border);background:var(--bg-card);color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:none;flex-shrink:0;box-shadow:var(--neo-shadow-sm)}
 .icon-btn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--border)}
+.icon-btn:active{transform:translate(2px,2px);box-shadow:none}
 .icon-btn svg{width:18px;height:18px}
 [data-theme="dark"] .icon-btn .icon-on{display:flex}
 [data-theme="dark"] .icon-btn .icon-off{display:none}
@@ -186,6 +187,7 @@ body{font-family:var(--body);font-size:17px;background:var(--bg);color:var(--tex
 @media(min-width:768px){.nav-mkt-links{display:flex}}
 .nav-mkt-links a{color:var(--nav-text);font-size:.875rem;font-weight:700;transition:none;position:relative;padding:8px 14px;border:var(--neo-border-width) solid transparent;text-transform:uppercase;letter-spacing:.02em;box-shadow:none}
 .nav-mkt-links a:hover{color:var(--accent);border-color:var(--border);background:var(--bg-card);box-shadow:3px 3px 0 #000;transform:translate(-2px,-2px)}
+.nav-mkt-links a:active{transform:translate(1px,1px);box-shadow:1px 1px 0 #000}
 .nav-mkt-links a.active{color:var(--accent);border-color:var(--accent);background:var(--accent-subtle);box-shadow:var(--neo-shadow-sm)}
 .nav-mkt-actions{display:flex;align-items:center;gap:var(--s-3)}
 .nav-mkt-hamburger{display:flex;align-items:center;justify-content:center;background:none;border:var(--neo-border-width) solid var(--border);cursor:pointer;color:var(--text);padding:6px;border-radius:var(--r-md);transition:none}
@@ -237,6 +239,7 @@ body{font-family:var(--body);font-size:17px;background:var(--bg);color:var(--tex
 /* ── Buttons (neobrutalism) ── */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:var(--body);font-size:.875rem;font-weight:700;padding:12px var(--s-5);border-radius:var(--r-md);border:var(--neo-border-width) solid var(--border);cursor:pointer;transition:none;line-height:1.4;text-decoration:none;white-space:nowrap;box-shadow:var(--neo-shadow-md);text-transform:uppercase;letter-spacing:.02em}
 .btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--border)}
+.btn:active{transform:translate(5px,5px);box-shadow:none}
 .btn-sm{padding:8px var(--s-3);font-size:.8125rem}
 .btn-lg{padding:14px var(--s-6);font-size:.9375rem}
 .btn-primary{background:var(--accent);color:#fff;border-color:var(--border)}
@@ -249,6 +252,7 @@ body{font-family:var(--body);font-size:17px;background:var(--bg);color:var(--tex
 .btn-light:hover{background:var(--bg)}
 .btn-google{background:var(--bg-card);color:var(--text);border:var(--neo-border-width) solid var(--border);width:100%;justify-content:center;box-shadow:var(--neo-shadow-sm);font-weight:700;transition:none}
 .btn-google:hover{transform:translate(-2px,-2px);box-shadow:var(--neo-shadow-md)}
+.btn-google:active{transform:translate(2px,2px);box-shadow:none}
 .btn-amber{background:var(--amber);color:var(--text);border-color:var(--border);font-weight:700}
 
 /* ── Badges (neobrutalism) ── */
@@ -668,5 +672,6 @@ body{font-family:var(--body);font-size:17px;background:var(--bg);color:var(--tex
 .modal-neo h2{font-family:var(--display);font-weight:900;font-size:1.25rem;color:var(--text);text-transform:uppercase;letter-spacing:-.01em}
 .modal-neo-close{background:var(--bg-card);border:var(--neo-border-width) solid var(--border);cursor:pointer;color:var(--text);padding:6px;display:flex;box-shadow:var(--neo-shadow-sm);transition:none}
 .modal-neo-close:hover{transform:translate(-2px,-2px);box-shadow:var(--neo-shadow-md)}
+.modal-neo-close:active{transform:translate(2px,2px);box-shadow:none}
 
 
