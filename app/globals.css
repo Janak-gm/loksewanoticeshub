@@ -110,7 +110,7 @@
   --border-s: #475569;
   --text: #f1f5f9;
   --text-2: #cbd5e1;
-  --text-3: #94a3b8;
+  --text-3: #a0aec0;
   --accent: #7db4fb;
   --accent-h: #93c5fd;
   --accent-solid: #2f6fdb;
@@ -453,6 +453,14 @@ body{font-family:var(--body);font-size:17px;background:var(--bg);color:var(--tex
 .auth-card .footer-text{text-align:center;margin-top:var(--s-5);font-size:.8125rem;color:var(--text-3);font-weight:600}
 .auth-card .footer-text a{font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .auth-fields{display:flex;flex-direction:column;gap:var(--s-4)}
+.password-wrapper{position:relative;display:flex;align-items:center}
+.password-wrapper .input-field{padding-right:40px}
+.password-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--text-2);padding:4px;display:flex;align-items:center;justify-content:center;border-radius:var(--r-sm)}
+.password-toggle:hover{color:var(--text)}
+.form-error{font-size:0.8125rem;color:var(--red);text-align:center;font-weight:600}
+.demo-credentials{margin-top:16px;font-size:0.75rem;color:var(--text-3);text-align:center;line-height:1.6}
+.notice-disclaimer{margin-top:20px;padding:12px 14px;background:var(--bg-muted);border-radius:var(--r-md);font-size:0.75rem;color:var(--text-3);line-height:1.5;border:1px solid var(--border)}
+.app-main{min-height:60vh;padding-top:var(--nav-h)}
 
 /* ── Footer (neobrutalism) ── */
 .f-mkt{background:var(--footer-bg);padding:var(--s-12) 0 0;transition:background-color .2s var(--ease);border-top:var(--neo-border-width-thick) solid var(--border)}
@@ -697,7 +705,7 @@ body{font-family:var(--body);font-size:17px;background:var(--bg);color:var(--tex
 .neo-marquee::before,.neo-marquee::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none}
 .neo-marquee::before{left:0;background:linear-gradient(90deg,var(--bg-card),transparent)}
 .neo-marquee::after{right:0;background:linear-gradient(270deg,var(--bg-card),transparent)}
-.neo-marquee-track{display:flex;gap:var(--s-6);white-space:nowrap;animation:marqueeScroll 120s linear infinite;width:max-content}
+.neo-marquee-track{display:flex;gap:var(--s-6);white-space:nowrap;animation:marqueeScroll 120s linear infinite;width:max-content;will-change:transform}
 .neo-marquee:hover .neo-marquee-track{animation-play-state:paused}
 .neo-marquee-item{display:inline-flex;align-items:center;gap:8px;font-size:.8125rem;font-weight:700;color:var(--text);text-transform:uppercase;letter-spacing:.02em;padding:6px 14px;border:var(--neo-border-width) solid var(--border);background:var(--bg-muted);box-shadow:2px 2px 0 var(--border);flex-shrink:0;cursor:pointer;transition:none}
 .neo-marquee-item:hover{transform:translate(5px,5px);box-shadow:none}

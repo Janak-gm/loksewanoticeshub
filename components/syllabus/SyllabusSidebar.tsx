@@ -7,9 +7,9 @@ interface SyllabusSidebarProps {
 }
 
 const categories = [
-  { id: 1, name: 'Civil Service' },
-  { id: 2, name: 'Banking' },
-  { id: 3, name: 'Police' },
+  { id: 1, nameEn: 'Civil Service', nameNe: 'निजामती सेवा' },
+  { id: 2, nameEn: 'Banking', nameNe: 'बैंकिङ' },
+  { id: 3, nameEn: 'Police', nameNe: 'प्रहरी' },
 ]
 
 export function SyllabusSidebar({ selectedCategory, selectedPost, onChange }: SyllabusSidebarProps) {
@@ -19,8 +19,12 @@ export function SyllabusSidebar({ selectedCategory, selectedPost, onChange }: Sy
       style={{ display: 'flex', flexDirection: 'column', gap: 16 }}
     >
       <div className="filter-group">
-        <label>Category</label>
+        <label htmlFor="syllabus-category">
+          <span className="lang-en">Category</span>
+          <span className="lang-ne">श्रेणी</span>
+        </label>
         <select
+          id="syllabus-category"
           className="filter-select"
           value={selectedCategory?.toString() || ''}
           onChange={(e) => {
@@ -28,23 +32,33 @@ export function SyllabusSidebar({ selectedCategory, selectedPost, onChange }: Sy
             onChange(val, null)
           }}
         >
-          <option value="">All Categories</option>
+          <option value="">
+            <span className="lang-en">All Categories</span>
+            <span className="lang-ne">सबै श्रेणीहरू</span>
+          </option>
           {categories.map((c) => (
             <option key={c.id} value={c.id}>
-              {c.name}
+              {c.nameEn}
             </option>
           ))}
         </select>
       </div>
       <div className="filter-group">
-        <label>Post</label>
+        <label htmlFor="syllabus-post">
+          <span className="lang-en">Post</span>
+          <span className="lang-ne">पद</span>
+        </label>
         <select
+          id="syllabus-post"
           className="filter-select"
           value={selectedPost?.toString() || ''}
           onChange={(e) => onChange(selectedCategory, e.target.value ? Number(e.target.value) : null)}
           disabled={!selectedCategory}
         >
-          <option value="">All Posts</option>
+          <option value="">
+            <span className="lang-en">All Posts</span>
+            <span className="lang-ne">सबै पदहरू</span>
+          </option>
         </select>
       </div>
     </div>

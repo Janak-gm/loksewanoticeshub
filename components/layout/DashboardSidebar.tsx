@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 const sections = [
@@ -46,14 +47,14 @@ export function DashboardSidebar() {
               {section.items.map((item) => {
                 const isActive = pathname === item.href
                 return (
-                  <a
+                  <Link
                     key={item.href}
                     href={item.href}
                     className={`dash-sidebar-link${isActive ? ' active' : ''}`}
                   >
                     <span className="lang-en">{item.labelEn}</span>
                     <span className="lang-ne">{item.labelNe}</span>
-                  </a>
+                  </Link>
                 )
               })}
             </div>

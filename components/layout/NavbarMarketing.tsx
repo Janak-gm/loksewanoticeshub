@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useRef, useEffect } from 'react'
+import Link from 'next/link'
 import { useLoko, useAuth } from '@/lib/LokoContext'
 import { usePathname, useRouter } from 'next/navigation'
 import { MobileMenuMarketing } from './MobileMenuMarketing'
@@ -46,22 +47,22 @@ export function NavbarMarketing() {
     <>
     <nav className="nav-mkt">
       <div className="nav-mkt-inner">
-        <a href={user ? '/dashboard/notices' : '/'} className="nav-mkt-logo" aria-label="Loksewa Notice Hub home">
+        <Link href={user ? '/dashboard/notices' : '/'} className="nav-mkt-logo" aria-label="Loksewa Notice Hub home">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
           <span className="lang-en">Loksewa <span className="a">Notice</span> Hub</span>
-          <span className="lang-ne">लोकसेवा <span className="a">नोटिस</span> हब</span>
-        </a>
+            <span className="lang-ne">लोकसेवा <span className="a">नोटिस</span> हब</span>
+        </Link>
 
         <div className="nav-mkt-links">
           {links.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
               className={pathname === link.href ? 'active' : ''}
             >
               <span className="lang-en">{link.labelEn}</span>
               <span className="lang-ne">{link.labelNe}</span>
-            </a>
+            </Link>
           ))}
         </div>
 
@@ -94,11 +95,11 @@ export function NavbarMarketing() {
                   </div>
                   <div className="user-menu-items">
                     {menuItems.map((item) => (
-                      <a key={item.href} href={item.href} role="menuitem" onClick={() => setOpen(false)}>
+                      <Link key={item.href} href={item.href} role="menuitem" onClick={() => setOpen(false)}>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" dangerouslySetInnerHTML={{ __html: item.icon }} />
                         <span className="lang-en">{item.labelEn}</span>
                         <span className="lang-ne">{item.labelNe}</span>
-                      </a>
+                      </Link>
                     ))}
                     <div className="user-menu-divider" />
                     <a href="#" role="menuitem" onClick={(e) => { e.preventDefault(); setOpen(false); setConfirmLogout(true); }} className="user-menu-signout">
@@ -112,14 +113,14 @@ export function NavbarMarketing() {
             </div>
           ) : (
             <>
-              <a href="/auth/login" className="btn btn-ghost btn-sm">
+              <Link href="/auth/login" className="btn btn-ghost btn-sm">
                 <span className="lang-en">Log in</span>
                 <span className="lang-ne">लगइन</span>
-              </a>
-              <a href="/auth/signup" className="btn btn-primary btn-sm">
+              </Link>
+              <Link href="/auth/signup" className="btn btn-primary btn-sm">
                 <span className="lang-en">Sign up</span>
                 <span className="lang-ne">साइन अप</span>
-              </a>
+              </Link>
             </>
           )}
         </div>

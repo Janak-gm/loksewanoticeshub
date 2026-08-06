@@ -8,6 +8,9 @@ export const metadata: Metadata = {
     template: '%s | Loksewa Notice Hub',
   },
   description: 'Track Loksewa (Public Service Commission) notices, exam results, admit cards, and syllabus from 30+ Nepali government websites in one place.',
+  icons: {
+    icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="4" fill="%23ff6b35"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="20" font-weight="bold" font-family="sans-serif">लो</text></svg>',
+  },
   openGraph: {
     title: 'Loksewa Notice Hub',
     description: 'Track Loksewa (Public Service Commission) notices, exam results, admit cards, and syllabus from 30+ Nepali government websites in one place.',

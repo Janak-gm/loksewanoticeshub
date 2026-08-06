@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { NoticeCard } from './NoticeCard'
 import { FilterBar } from './FilterBar'
 import type { Notice } from '@/types'
@@ -37,10 +38,10 @@ export function NoticeList({ preview }: { preview?: boolean }) {
               <span className="lang-ne">लगइन आवश्यक छैन। कुनै पनि सूचनामा क्लिक गरेर नेपाली र अंग्रेजीमा स्पष्ट सारांश हेर्नुहोस्।</span>
             </p>
           </div>
-          <a href="/notices" className="btn btn-outline btn-sm">
+          <Link href="/notices" className="btn btn-outline btn-sm">
             <span className="lang-en">View all</span>
             <span className="lang-ne">सबै हेर्नुहोस्</span>
-          </a>
+          </Link>
         </div>
 
         {preview && <FilterBar />}
@@ -53,10 +54,10 @@ export function NoticeList({ preview }: { preview?: boolean }) {
 
         {preview && (
           <div style={{ textAlign: 'center', marginTop: 'var(--s-8)' }}>
-            <a href="/notices" className="btn btn-outline">
+            <Link href="/notices" className="btn btn-outline">
               <span className="lang-en">See all 1,200+ notices &rarr;</span>
               <span className="lang-ne">सबै १,२००+ सूचनाहरू हेर्नुहोस् &rarr;</span>
-            </a>
+            </Link>
           </div>
         )}
       </div>

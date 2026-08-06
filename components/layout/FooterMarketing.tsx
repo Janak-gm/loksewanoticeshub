@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useLoko } from '@/lib/LokoContext'
 
 export function FooterMarketing() {
@@ -15,35 +16,35 @@ export function FooterMarketing() {
             <span className="lang-ne">लोकसेवा <span className="a">नोटिस</span> हब</span>
           </div>
           <p>
-            <span className="lang-en">Every Nepal government notice — vacancies, results, admit cards, syllabus updates — collected from 30+ sites, summarized in Nepali & English, personalized for the post you&apos;re preparing for.</span>
+            <span className="lang-en">Every Nepal government notice — vacancies, results, admit cards, syllabus updates — collected from 30+ sites, summarized in Nepali &amp; English, personalized for the post you&apos;re preparing for.</span>
             <span className="lang-ne">नेपाल सरकारको हरेक सूचना — रिक्ति, नतिजा, प्रवेशपत्र, पाठ्यक्रम अपडेट — ३० भन्दा बढी साइटहरूबाट संकलन, नेपाली र अंग्रेजीमा सारांशित, तपाईंले तयारी गरिरहेको पद अनुसार व्यक्तिगत।</span>
           </p>
-          <a href="/auth/signup" className="btn btn-amber btn-sm">
+          <Link href="/auth/signup" className="btn btn-amber btn-sm">
             <span className="lang-en">Create your free account</span>
             <span className="lang-ne">खाता खोल्नुहोस्</span>
-          </a>
+          </Link>
         </div>
 
         <div className="f-mkt-nav">
           <div className="f-mkt-col">
             <h4><span className="lang-en">Explore</span><span className="lang-ne">अन्वेषण</span></h4>
-            <a href="/"><span className="lang-en">Home</span><span className="lang-ne">गृह</span></a>
-            <a href="/notices"><span className="lang-en">All Notices</span><span className="lang-ne">सबै सूचनाहरू</span></a>
-            <a href="/syllabus"><span className="lang-en">Syllabus Library</span><span className="lang-ne">पाठ्यक्रम पुस्तकालय</span></a>
+            <Link href="/"><span className="lang-en">Home</span><span className="lang-ne">गृह</span></Link>
+            <Link href="/notices"><span className="lang-en">All Notices</span><span className="lang-ne">सबै सूचनाहरू</span></Link>
+            <Link href="/syllabus"><span className="lang-en">Syllabus Library</span><span className="lang-ne">पाठ्यक्रम पुस्तकालय</span></Link>
           </div>
 
           <div className="f-mkt-col">
             <h4><span className="lang-en">Company</span><span className="lang-ne">कम्पनी</span></h4>
-            <a href="/about"><span className="lang-en">About</span><span className="lang-ne">हाम्रो बारे</span></a>
-            <a href="/faq"><span className="lang-en">FAQ</span><span className="lang-ne">प्रायः सोधिने प्रश्नहरू</span></a>
-            <a href="/contact"><span className="lang-en">Contact Us</span><span className="lang-ne">सम्पर्क गर्नुहोस्</span></a>
+            <Link href="/about"><span className="lang-en">About</span><span className="lang-ne">हाम्रो बारे</span></Link>
+            <Link href="/faq"><span className="lang-en">FAQ</span><span className="lang-ne">प्रायः सोधिने प्रश्नहरू</span></Link>
+            <Link href="/contact"><span className="lang-en">Contact Us</span><span className="lang-ne">सम्पर्क गर्नुहोस्</span></Link>
           </div>
 
           <div className="f-mkt-col">
             <h4><span className="lang-en">Legal</span><span className="lang-ne">कानुनी</span></h4>
-            <a href="/privacy"><span className="lang-en">Privacy Policy</span><span className="lang-ne">गोपनीयता नीति</span></a>
-            <a href="/terms"><span className="lang-en">Terms &amp; Conditions</span><span className="lang-ne">नियम र सर्तहरू</span></a>
-            <a href="/resources"><span className="lang-en">Resources</span><span className="lang-ne">स्रोतहरू</span></a>
+            <Link href="/privacy"><span className="lang-en">Privacy Policy</span><span className="lang-ne">गोपनीयता नीति</span></Link>
+            <Link href="/terms"><span className="lang-en">Terms &amp; Conditions</span><span className="lang-ne">नियम र सर्तहरू</span></Link>
+            <Link href="/resources"><span className="lang-en">Resources</span><span className="lang-ne">स्रोतहरू</span></Link>
           </div>
         </div>
       </div>
@@ -51,8 +52,8 @@ export function FooterMarketing() {
       <div className="f-mkt-bot">
         <div className="f-mkt-bot-inner">
           <span className="f-mkt-copy">
-            <span className="lang-en">&copy; 2026 Loksewa Notice Hub &mdash; Not affiliated with the Government of Nepal.</span>
-            <span className="lang-ne">&copy; २०२६ लोकसेवा नोटिस हब &mdash; नेपाल सरकारसँग सम्बद्ध छैन।</span>
+            <span className="lang-en">&copy; {new Date().getFullYear()} Loksewa Notice Hub &mdash; Not affiliated with the Government of Nepal.</span>
+            <span className="lang-ne">&copy; {new Date().getFullYear()} लोकसेवा नोटिस हब &mdash; नेपाल सरकारसँग सम्बद्ध छैन।</span>
           </span>
         </div>
       </div>

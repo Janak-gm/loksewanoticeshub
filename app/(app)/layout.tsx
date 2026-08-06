@@ -5,7 +5,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <NavbarMarketing />
-      <main style={{ minHeight: '60vh' }}>{children}</main>
+      <main className="app-main">{children}</main>
       <FooterMarketing />
     </>
   )

@@ -7,6 +7,7 @@ export interface Notice {
   organization: string
   sourceUrl: string
   pdfUrl?: string
+  pdfExternalUrl?: string
   categoryId?: number
   postId?: number
   postedDate?: string
